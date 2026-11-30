@@ -213,7 +213,7 @@
       var erro = !dados.nome ? 'Escreva o seu nome.' : String(dados.whatsapp).replace(/\D/g, '').length < 10 ? 'Confira o WhatsApp, com DDD.' : !dados.negocio ? 'Escreva o nome do negócio.' : !$('ok').checked ? 'Marque a autorização para a gente te mandar o resultado.' : '';
       if (erro){ var x = $('erro'); x.hidden = false; x.textContent = erro; return; }
       st.dados = dados;
-      var corpo = Object.assign({chave:'abertodigital', origem:'auditoria', modo: teste ? 'autoavaliacao' : 'feita_por_nos', consentimento:true, site_url:v('site_url'), mensagem:v('mensagem')}, dados);
+      var corpo = Object.assign({chave:'abertodigital', origem:'auditoria', fonte:fonte(), modo: teste ? 'autoavaliacao' : 'feita_por_nos', consentimento:true, site_url:v('site_url'), mensagem:v('mensagem')}, dados);
       if (teste){
         st.res = calcula();
         corpo.nota = st.res.nota;
@@ -225,6 +225,16 @@
         .catch(function(err){ b.disabled = false; b.textContent = teste ? 'Ver meu resultado' : 'Quero a auditoria gratuita'; var x = $('erro'); x.hidden = false; x.textContent = err.message || 'Não deu para enviar. Tente de novo.'; });
     };
   }
+
+  // de onde veio o visitante: ?utm_source=flyer (QR Code impresso) ou ?origem=...; guarda na sessão
+  function fonte(){
+    try {
+      var q = new URLSearchParams(location.search), f = (q.get('utm_source') || q.get('origem') || '').trim();
+      if (f) sessionStorage.setItem('ad_fonte', f);
+      return sessionStorage.getItem('ad_fonte') || '';
+    } catch (e) { return ''; }
+  }
+  fonte();
 
   function envia(corpo){
     return fetch(API + '/api/site/lead', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(corpo)})
