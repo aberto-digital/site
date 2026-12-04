@@ -152,7 +152,7 @@ details p{color:var(--mut);padding:0 0 22px;max-width:62ch}
 .irmao{margin-top:22px;font-size:.92rem;color:#9aa0ac}
 .irmao a{color:#fff}
 
-footer{background:#0C0F14;color:#9aa0ac;padding:30px 0 90px;font-size:.88rem}
+footer{background:#0C0F14;color:#9aa0ac;padding:30px 0;font-size:.88rem}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
 footer img{height:30px;width:auto}
 
@@ -187,6 +187,21 @@ footer img{height:30px;width:auto}
 .proposta-banner p{color:#c3cad8;margin-top:10px;max-width:60ch}
 .proposta-banner .btn{background:#FFB020;border-color:#FFB020;color:#101A2C;box-shadow:none}
 @media(max-width:760px){.proposta-banner .wrap{grid-template-columns:1fr}.proposta-banner .btn{width:100%;justify-content:center}}
+.proposta-banner p.feito{max-width:none;margin-top:34px;padding-top:20px;border-top:1px solid rgba(255,255,255,.14);font-size:.8rem;color:#9aa6bb;text-align:center;grid-column:1/-1}
+.proposta-banner .feito b{color:#fff}
+.proposta-banner{padding-bottom:90px}
+.proposta-banner .wrap:has(>.feito){display:block}
+.pop{position:fixed;inset:0;z-index:200;display:flex;align-items:flex-end;justify-content:center;padding:16px;background:rgba(10,16,28,.55)}
+.pop[hidden]{display:none}
+.pop-card{position:relative;background:linear-gradient(135deg,#101A2C,#1E3050);color:#fff;border-radius:18px;padding:30px 28px 24px;max-width:460px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.4);animation:popin .35s ease}
+.pop-card .rot{color:#FFB020;font-weight:700;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase}
+.pop-card h2{font-size:1.5rem;margin:8px 0 10px}
+.pop-card p{color:#c3cad8}
+.pop-card .btn{background:#FFB020;border-color:#FFB020;color:#101A2C;box-shadow:none;margin-top:18px;width:100%;justify-content:center}
+.pop-x{position:absolute;top:8px;right:12px;background:none;border:0;color:#fff;font-size:28px;line-height:1;cursor:pointer;padding:6px}
+.pop-n{display:block;margin:12px auto 0;background:none;border:0;color:#9aa6bb;cursor:pointer;font:inherit;font-size:.88rem;text-decoration:underline}
+@keyframes popin{from{transform:translateY(24px);opacity:0}to{opacity:1}}
+@media(min-width:700px){.pop{align-items:center}}
 </style>
 </head>
 <body>
@@ -333,19 +348,34 @@ footer img{height:30px;width:auto}
 </div></section>
 </main>
 
+
+
+<footer><div class="wrap">
+  <img src="img/logo-branco.png" alt="Di Costa" width="72" height="30">
+  <span>© 2026 Di Costa Poltronas · Office &amp; School · Arujá, SP</span>
+</div></footer>
+
 <aside class="proposta-banner" aria-label="Proposta de implementação"><div class="wrap">
   <div>
     <p class="rot">Proposta da abertodigital</p>
     <h2>Quer ver como a Di Costa Office &amp; School entra no ar?</h2>
     <p>Veja a proposta de implementação com tudo o que a abertodigital entrega no pacote Personalizado: presença na internet, atendimento com IA, CRM e muito mais.</p>
   </div>
-  <a class="btn" href="proposta/">Ver proposta de implementação →</a>
-</div></aside>
+  <a class="btn" href="proposta/" data-pb>Ver proposta de implementação →</a>
+</div>
+  <div class="wrap"><p class="feito">Site feito com carinho por <b>abertodigital</b></p></div>
+</aside>
 
-<footer><div class="wrap">
-  <img src="img/logo-branco.png" alt="Di Costa" width="72" height="30">
-  <span>© 2026 Di Costa Poltronas · Office &amp; School · Arujá, SP</span>
-</div></footer>
+<div class="pop" id="pop" role="dialog" aria-modal="true" aria-labelledby="pop-t" hidden>
+  <div class="pop-card">
+    <button class="pop-x" type="button" aria-label="Fechar" data-pc>&times;</button>
+    <p class="rot">Proposta da abertodigital</p>
+    <h2 id="pop-t">Quer ver como esta página entra no ar?</h2>
+    <p>Veja a proposta de implementação do pacote Personalizado: presença na internet, atendimento com IA, CRM e muito mais.</p>
+    <a class="btn" href="proposta/">Ver proposta de implementação &rarr;</a>
+    <button class="pop-n" type="button" data-pc>Agora não</button>
+  </div>
+</div>
 
 <a class="flut" data-wa="Olá! Vim pelo site Di Costa Office & School e quero falar sobre cadeiras." href="https://wa.me/5511960626040" aria-label="Falar no WhatsApp"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3.2a8.7 8.7 0 0 0-7.5 13.1L3.3 20.7l4.5-1.2A8.7 8.7 0 1 0 12 3.2z" fill="none" stroke="#fff" stroke-width="1.9"/><path d="M9.1 7.9c-.3 0-.7.1-.9.5-.3.5-.6 1.2-.4 2.1.4 1.6 2.6 4.2 5.4 5 .9.3 1.8 0 2.3-.6.3-.4.3-.8.2-1l-1.7-.8c-.3-.1-.5 0-.6.2l-.5.6c-.1.1-.3.2-.5.1a5.6 5.6 0 0 1-2.6-2.4c-.1-.2 0-.3.1-.5l.4-.5c.1-.2.1-.4 0-.6l-.7-1.7c-.1-.3-.3-.4-.5-.4z" fill="#fff"/></svg><span>WhatsApp</span></a>
 
@@ -360,6 +390,17 @@ footer img{height:30px;width:auto}
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.05});
     [].forEach.call(document.querySelectorAll('.rv'),function(el){io.observe(el)});
   }else{[].forEach.call(document.querySelectorAll('.rv'),function(el){el.classList.add('on')})}
+  (function(){
+    var pop=document.getElementById('pop'),shown=false,seen=false;
+    try{seen=sessionStorage.getItem('pbanner')==='1'}catch(e){}
+    function fecha(){pop.hidden=true;try{sessionStorage.setItem('pbanner','1')}catch(e){}}
+    function abre(){if(shown||seen)return;shown=true;pop.hidden=false;pop.querySelector('.btn').focus()}
+    [].forEach.call(pop.querySelectorAll('[data-pc]'),function(b){b.addEventListener('click',fecha)});
+    pop.addEventListener('click',function(e){if(e.target===pop)fecha()});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!pop.hidden)fecha()});
+    function fim(){var d=document.documentElement;return window.scrollY>200&&window.innerHeight+window.scrollY>=d.scrollHeight-40}
+    window.addEventListener('scroll',function(){if(fim())abre()},{passive:true});
+  })();
 })();
 </script>
 </body>
