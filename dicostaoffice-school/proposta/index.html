@@ -98,9 +98,14 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--ceu);outline-offset
 .plano li{padding-left:22px;position:relative}
 .plano li:before{content:"✓";position:absolute;left:0;color:var(--ceu);font-weight:800}
 .plano.rec li:before{color:var(--ambar)}
+.inv-g.tres{grid-template-columns:repeat(3,1fr)}
 .obs{margin-top:22px;color:var(--mut);font-size:.92rem;max-width:80ch}
 
-/* próximos passos */
+.bloco.lista{display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,4vw,48px) clamp(24px,4vw,56px);margin-top:40px}
+.grp header{margin-bottom:16px}.grp header p{color:#aab3c5;margin-top:6px;font-size:.95rem}
+.grp .itens{grid-template-columns:1fr}
+@media(max-width:900px){.bloco.lista{grid-template-columns:1fr}}
+/* próximos */
 .pas{padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px;counter-reset:p}
 .pas li{list-style:none;background:var(--branco);border:1px solid var(--linha);border-radius:var(--r);padding:26px}
 .pas li:before{counter-increment:p;content:counter(p);display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--ceu);color:#fff;font:800 1.1rem Archivo;margin-bottom:14px}
@@ -117,7 +122,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .rv.on{opacity:1;transform:none}
 
 @media(max-width:900px){
- .hero .wrap,.bloco,.inv-g{grid-template-columns:1fr}
+ .hero .wrap,.bloco,.inv-g,.inv-g.tres{grid-template-columns:1fr}
  .dia-g{grid-template-columns:1fr 1fr}.pas{grid-template-columns:1fr}
 }
 @media(max-width:560px){
@@ -141,10 +146,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <p class="lead">Uma estrutura digital completa para a Di Costa vender cadeiras escolares e de escritório: ser encontrada, passar confiança, responder na hora e não perder nenhum cliente depois da venda.</p>
     </div>
     <div class="preco">
-      <h3>Investimento mensal</h3>
-      <div class="opc rec"><div><span class="sel">Contrato de 12 meses</span><small>Mensalidade fixa durante o contrato</small></div><b>R$ 2.000<span>/mês</span></b></div>
+      <h3>Investimento</h3>
+      <div class="opc"><div><span style="font-weight:700">Implantação</span><small>Pagamento único</small></div><b>R$ 1.600</b></div>
+      <div class="opc rec"><div><span class="sel">Contrato de 12 meses</span><small>Mensalidade fixa</small></div><b>R$ 2.000<span>/mês</span></b></div>
       <div class="opc"><div><span style="font-weight:700">Mensal</span><small>Sem fidelidade</small></div><b>R$ 2.500<span>/mês</span></b></div>
-      <p>No contrato de 12 meses a economia é de R$ 6.000 no ano.</p>
+      <p>A mensalidade só começa depois que a implantação estiver concluída. No contrato de 12 meses a economia é de R$ 6.000 no ano.</p>
     </div>
   </div>
 </section>
@@ -152,56 +158,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <section>
   <div class="wrap">
     <p class="rot">O que vamos entregar</p>
-    <h2>Tudo do Start e do Completo,<br>mais o que é só do Personalizado.</h2>
-    <p class="sub" style="margin-top:16px">O pacote Personalizado reúne os itens dos pacotes menores e acrescenta o que uma empresa que vende em volume precisa para crescer.</p>
-
-    <div class="ent-g">
-      <article class="bloco s rv">
-        <header><span class="tag">Do pacote Start</span><h3>Presença na internet</h3><p>A base para a Di Costa ser encontrada e passar confiança.</p></header>
-        <ul class="itens">
-          <li><b>Perfil no Google</b><span>otimizado e verificado</span></li>
-          <li><b>Site de 1 página</b><span>com botão de WhatsApp</span></li>
-          <li><b>Domínio no 1º ano e hospedagem</b></li>
-          <li><b>Logo e identidade visual</b></li>
-          <li><b>Agendamento, orçamento e pedidos online</b><span>lojinha virtual</span></li>
-          <li><b>AbertoCore com assistente de IA interno</b><span>para a equipe</span></li>
-          <li><b>Chatbot de menu</b></li>
-          <li><b>Dashboard</b></li>
-          <li><b>600 ações de IA por mês</b></li>
-          <li><b>1 alteração por mês no site OU 1 hora de consultoria</b></li>
-        </ul>
-      </article>
-
-      <article class="bloco rv">
-        <header><span class="tag">Do pacote Completo</span><h3>Atendimento e vendas em todos os canais</h3><p>A IA atende, a equipe acompanha e nenhum contato fica sem resposta.</p></header>
-        <ul class="itens">
-          <li><b>WhatsApp Business</b><span>com catálogo e respostas rápidas</span></li>
-          <li><b>ManyChat</b><span>marketing automatizado e promoções relâmpago</span></li>
-          <li><b>Atendimento e vendas com IA</b><span>no WhatsApp, Instagram, Messenger e site</span></li>
-          <li><b>IA que aprende com o negócio</b><span>e sugere melhorias para aprovação</span></li>
-          <li><b>Funis Kanban personalizados</b><span>até 5, como novos clientes e pós-venda</span></li>
-          <li><b>Lembretes automáticos e agendamento</b></li>
-          <li><b>Depoimentos, recompensas e indicações</b></li>
-          <li><b>Dashboard completo</b></li>
-          <li><b>2.500 ações de IA por mês</b></li>
-          <li><b>1º mês de acompanhamento</b><span>com reunião e relatório mensal do Google</span></li>
-        </ul>
-      </article>
-
-      <article class="bloco p rv">
-        <header><span class="tag">Só do pacote Personalizado</span><h3>Para empresas médias e grandes</h3><p>O que faz a diferença para uma fábrica que vende em volume.</p></header>
-        <ul class="itens">
-          <li><b>5.000 ações de IA por mês</b><span>o dobro do Completo</span></li>
-          <li><b>Parte social na mesma caixa</b><span>junto com as conversas do WhatsApp</span></li>
-          <li><b>E-mail na mesma caixa</b><span>opcional</span></li>
-          <li><b>Emissão de notas</b></li>
-          <li><b>Integração com pedidos e estoque</b></li>
-          <li><b>Até 10 usuários no AbertoCore</b><span>com opção de aumentar</span></li>
-          <li><b>Personalização do CRM</b></li>
-          <li><b>Ajustes sob medida</b><span>para a operação da Di Costa</span></li>
-        </ul>
-      </article>
-    </div>
+    <h2>Pacote Personalizado:<br>tudo o que está incluído.</h2>
+    <p class="sub" style="margin-top:16px">Uma estrutura completa para uma fábrica que vende em volume, com tudo funcionando junto.</p>
+    <article class="bloco p lista">
+<div class="grp rv"><header><h3>Presença e confiança</h3><p>Para a Di Costa ser encontrada e passar segurança.</p></header><ul class="itens"><li><b>Perfil no Google</b><span>otimizado e verificado</span></li><li><b>Site com botão de WhatsApp</b><span>domínio no 1º ano e hospedagem</span></li><li><b>Logo e identidade visual</b></li><li><b>Agendamento, orçamento e pedidos online</b><span>lojinha virtual</span></li><li><b>Depoimentos, recompensas e indicações</b></li></ul></div>
+<div class="grp rv"><header><h3>Atendimento e vendas</h3><p>A IA atende, a equipe acompanha e nenhum contato fica sem resposta.</p></header><ul class="itens"><li><b>Atendimento e vendas com IA</b><span>no WhatsApp, Instagram, Messenger e site</span></li><li><b>Parte social e e-mail na mesma caixa</b><span>e-mail opcional</span></li><li><b>WhatsApp Business</b><span>com catálogo e respostas rápidas</span></li><li><b>ManyChat</b><span>marketing automatizado e promoções relâmpago</span></li><li><b>Chatbot de menu</b></li><li><b>IA que aprende com o negócio</b><span>e sugere melhorias para aprovação</span></li><li><b>5.000 ações de IA por mês</b></li></ul></div>
+<div class="grp rv"><header><h3>Gestão e relacionamento</h3><p>Tudo organizado no AbertoCore, do primeiro contato à recompra.</p></header><ul class="itens"><li><b>AbertoCore com assistente de IA</b><span>para a equipe</span></li><li><b>Até 10 usuários</b><span>com opção de aumentar</span></li><li><b>Funis Kanban personalizados</b><span>até 5, como novos clientes e pós-venda</span></li><li><b>Lembretes automáticos e agendamento</b></li><li><b>Dashboard completo</b></li><li><b>Personalização do CRM</b></li></ul></div>
+<div class="grp rv"><header><h3>Operação e acompanhamento</h3><p>Para a estrutura acompanhar o crescimento da fábrica.</p></header><ul class="itens"><li><b>Emissão de notas</b></li><li><b>Integração com pedidos e estoque</b></li><li><b>1º mês de acompanhamento</b><span>com reunião e relatório mensal do Google</span></li><li><b>1 hora de consultoria por mês</b></li><li><b>1 alteração ou ajuste por mês no site</b></li><li><b>Ajustes sob medida</b><span>para a operação da Di Costa</span></li></ul></div>
+    </article>
   </div>
 </section>
 
@@ -222,23 +186,29 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <section>
   <div class="wrap">
     <p class="rot">Investimento</p>
-    <h2>Duas formas de contratar.</h2>
-    <div class="inv-g">
+    <h2>Implantação e mensalidade.</h2>
+    <div class="inv-g tres">
+      <div class="plano rv">
+        <h3>1. Implantação</h3>
+        <div class="v">R$ 1.600</div>
+        <p>Pagamento único, em duas partes.</p>
+        <ul><li>50% no fechamento do contrato</li><li>50% depois de finalizada a implantação</li><li>Prazo de implantação: 30 dias úteis</li></ul>
+      </div>
       <div class="plano rec rv">
         <span class="tg">Melhor valor</span>
-        <h3>Contrato de 12 meses</h3>
+        <h3>2. Contrato de 12 meses</h3>
         <div class="v">R$ 2.000<span>/mês</span></div>
         <p>R$ 24.000 no ano, com mensalidade fixa.</p>
         <ul><li>Todos os itens da proposta</li><li>R$ 500 a menos por mês que o plano mensal</li><li>Economia de R$ 6.000 em 12 meses</li></ul>
       </div>
       <div class="plano rv">
-        <h3>Mensal</h3>
+        <h3>2. Mensal</h3>
         <div class="v">R$ 2.500<span>/mês</span></div>
         <p>Sem fidelidade.</p>
         <ul><li>Todos os itens da proposta</li></ul>
       </div>
     </div>
-    <p class="obs">Prazo de implantação do pacote Personalizado: 30 dias úteis. Valores e condições de implantação, pagamento e cancelamento são combinados na reunião de aprovação e registrados em contrato.</p>
+    <p class="obs">Todos os valores em reais. A mensalidade só começa depois que a implantação estiver concluída: você paga para usar. Condições de pagamento e cancelamento ficam registradas em contrato.</p>
   </div>
 </section>
 
@@ -248,8 +218,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <h2>Em três passos<br>a Di Costa está no ar.</h2>
     <ol class="pas">
       <li class="rv"><h3>Reunião de aprovação</h3><p>Revisamos a proposta, ajustamos os itens e definimos o cronograma.</p></li>
-      <li class="rv"><h3>Contrato e briefing</h3><p>Assinatura do contrato e levantamento de produtos, fotos, textos e contatos.</p></li>
-      <li class="rv"><h3>Implantação</h3><p>Montamos tudo, treinamos a IA e a equipe e acompanhamos o primeiro mês.</p></li>
+      <li class="rv"><h3>Contrato e briefing</h3><p>Assinatura do contrato, pagamento de 50% da implantação e levantamento de produtos, fotos, textos e contatos.</p></li>
+      <li class="rv"><h3>Implantação</h3><p>Montamos tudo e treinamos a IA e a equipe. Ao concluir, vem o restante da implantação e a mensalidade começa.</p></li>
     </ol>
   </div>
 </section>
