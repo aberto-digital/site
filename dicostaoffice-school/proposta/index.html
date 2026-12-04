@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Proposta privada: não indexar -->
+<meta name="robots" content="noindex, nofollow">
+<title>Proposta de implementação | Di Costa Office &amp; School</title>
+<meta name="description" content="Proposta da abertodigital para a Di Costa Office & School: tudo o que será entregue no pacote Personalizado.">
+<meta name="theme-color" content="#101A2C">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Proposta da abertodigital: azul-noite, âmbar e céu, sobre base clara */
+:root{--ink:#101A2C;--navy:#1E3050;--slate:#384358;--ambar:#FFB020;--ambar-esc:#9A6400;--ceu:#2F6FED;--papel:#F6F7F9;--branco:#fff;--mut:#5A6579;--linha:rgb(16 26 44 / .13);--zap:#1FAF5A;--r:22px;color-scheme:light}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--papel);color:var(--ink);font:400 1.0625rem/1.6 Inter,system-ui,sans-serif;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;font-stretch:80%;font-weight:800;line-height:1.04;letter-spacing:-.01em;text-wrap:balance}
+h1{font-size:clamp(2.4rem,6vw,4.4rem);text-transform:uppercase}
+h2{font-size:clamp(1.9rem,4vw,2.9rem);text-transform:uppercase}
+h3{font-size:1.25rem;font-stretch:90%}
+em{font-style:normal;color:var(--ambar)}
+.wrap{width:min(1120px,100% - 32px);margin-inline:auto}
+.rot{font:700 .78rem Inter;letter-spacing:.16em;text-transform:uppercase;color:var(--ceu);margin-bottom:14px}
+.sub{color:var(--mut);max-width:60ch;font-size:1.1rem}
+section{padding:clamp(52px,8vw,92px) 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;border-radius:99px;background:var(--ambar);color:var(--ink);font:700 1rem Inter;text-decoration:none;border:2px solid var(--ambar);transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:#fff;border-color:rgb(255 255 255 / .5)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--ceu);outline-offset:3px}
+
+.topo{background:var(--ink);color:#fff}
+.topo .wrap{display:flex;align-items:center;gap:16px;height:64px}
+.topo b{font:800 1.15rem Archivo;font-stretch:80%;letter-spacing:.02em}
+.topo b i{font-style:normal;color:var(--ambar)}
+.topo a.v{margin-left:auto;color:#c3cad8;text-decoration:none;font-size:.92rem}
+.topo a.v:hover{color:#fff}
+
+.hero{background:var(--ink);color:#fff;padding:clamp(44px,7vw,88px) 0 clamp(52px,8vw,96px)}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,5vw,64px);align-items:center}
+.hero .rot{color:var(--ambar)}
+.hero p.lead{color:#c3cad8;font-size:1.15rem;max-width:50ch;margin:22px 0 0}
+.preco{background:var(--navy);border:1px solid rgb(255 255 255 / .14);border-radius:28px;padding:30px;box-shadow:0 40px 60px -36px #000}
+.preco h3{font:700 .78rem Inter;letter-spacing:.14em;text-transform:uppercase;color:#aab3c5;margin-bottom:18px}
+.opc{display:flex;justify-content:space-between;align-items:center;gap:16px;border:1px solid rgb(255 255 255 / .16);border-radius:18px;padding:18px 20px}
+.opc+.opc{margin-top:12px}
+.opc small{display:block;color:#aab3c5;font-size:.86rem}
+.opc b{display:block;font:800 1.9rem/1 Archivo;font-stretch:80%;white-space:nowrap}
+.opc b span{font:600 .9rem Inter}
+.opc.rec{background:var(--ambar);color:var(--ink);border-color:var(--ambar)}
+.opc.rec small{color:#4b3500}
+.opc .sel{font:700 .66rem Inter;letter-spacing:.1em;text-transform:uppercase;background:var(--ink);color:var(--ambar);border-radius:99px;padding:3px 10px;display:inline-block;margin-bottom:6px}
+.preco p{margin-top:16px;font-size:.9rem;color:#aab3c5}
+
+/* o que entregamos */
+.ent-g{display:grid;gap:18px;margin-top:40px}
+.bloco{background:var(--branco);border:1px solid var(--linha);border-radius:var(--r);padding:clamp(22px,3vw,34px);display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(20px,4vw,48px)}
+.bloco header p{color:var(--mut);margin-top:10px;font-size:.98rem}
+.bloco .tag{display:inline-block;font:700 .68rem Inter;letter-spacing:.1em;text-transform:uppercase;border-radius:99px;padding:4px 12px;margin-bottom:12px;background:rgb(47 111 237 / .12);color:var(--ceu)}
+.bloco.s .tag{background:rgb(255 176 32 / .22);color:var(--ambar-esc)}
+.bloco.p{background:var(--ink);color:#fff;border-color:var(--ink)}
+.bloco.p header p{color:#aab3c5}
+.bloco.p .tag{background:var(--ambar);color:var(--ink)}
+.itens{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 28px;align-content:start}
+.itens li{position:relative;padding-left:30px;font-size:.98rem}
+.itens li:before{content:"";position:absolute;left:0;top:3px;width:20px;height:20px;border-radius:50%;background:var(--ceu) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+.bloco.s .itens li:before{background-color:var(--ambar);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23101A2C' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.bloco.p .itens li:before{background-color:var(--ambar);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23101A2C' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.itens li b{font-weight:700}
+.itens li span{display:block;font-size:.88rem;color:var(--mut)}
+.bloco.p .itens li span{color:#aab3c5}
+
+/* no dia a dia */
+.dia{background:var(--navy);color:#fff}
+.dia .rot{color:var(--ambar)}
+.dia .sub{color:#c3cad8}
+.dia-g{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:40px}
+.dia-g div{background:rgb(255 255 255 / .06);border:1px solid rgb(255 255 255 / .13);border-radius:var(--r);padding:24px}
+.dia-g i{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:var(--ambar);color:var(--ink);font:800 1.1rem Archivo;font-style:normal;margin-bottom:14px}
+.dia-g p{color:#c3cad8;margin-top:8px;font-size:.95rem}
+
+/* investimento */
+.inv-g{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:40px}
+.plano{background:var(--branco);border:1px solid var(--linha);border-radius:var(--r);padding:30px;display:flex;flex-direction:column;gap:6px}
+.plano.rec{background:var(--ink);color:#fff;border-color:var(--ink);box-shadow:0 40px 60px -40px rgb(16 26 44 / .8)}
+.plano .tg{align-self:flex-start;font:700 .68rem Inter;letter-spacing:.1em;text-transform:uppercase;border-radius:99px;padding:4px 12px;background:var(--ambar);color:var(--ink);margin-bottom:6px}
+.plano h3{font-size:1.1rem}
+.plano .v{font:800 3.2rem/1 Archivo;font-stretch:80%}
+.plano .v span{font:600 1rem Inter}
+.plano p{color:var(--mut);font-size:.96rem}
+.plano.rec p{color:#c3cad8}
+.plano ul{list-style:none;padding:0;margin-top:12px;display:grid;gap:6px;font-size:.96rem}
+.plano li{padding-left:22px;position:relative}
+.plano li:before{content:"✓";position:absolute;left:0;color:var(--ceu);font-weight:800}
+.plano.rec li:before{color:var(--ambar)}
+.inv-g.tres{grid-template-columns:repeat(3,1fr)}
+.obs{margin-top:22px;color:var(--mut);font-size:.92rem;max-width:80ch}
+
+.bloco.lista{display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,4vw,48px) clamp(24px,4vw,56px);margin-top:40px}
+.grp header{margin-bottom:16px}.grp header p{color:#aab3c5;margin-top:6px;font-size:.95rem}
+.grp .itens{grid-template-columns:1fr}
+@media(max-width:900px){.bloco.lista{grid-template-columns:1fr}}
+/* próximos */
+.pas{padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px;counter-reset:p}
+.pas li{list-style:none;background:var(--branco);border:1px solid var(--linha);border-radius:var(--r);padding:26px}
+.pas li:before{counter-increment:p;content:counter(p);display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--ceu);color:#fff;font:800 1.1rem Archivo;margin-bottom:14px}
+.pas p{color:var(--mut);margin-top:6px;font-size:.96rem}
+
+.fim{background:var(--ink);color:#fff;text-align:center}
+.fim .wrap{max-width:780px}
+.fim p{color:#c3cad8;margin:16px auto 28px;max-width:52ch}
+.fim .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+footer{background:#0B1220;color:#8f99ac;padding:26px 0;font-size:.88rem}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+.rv{opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s}
+.rv.on{opacity:1;transform:none}
+
+@media(max-width:900px){
+ .hero .wrap,.bloco,.inv-g,.inv-g.tres{grid-template-columns:1fr}
+ .dia-g{grid-template-columns:1fr 1fr}.pas{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+ .itens,.dia-g{grid-template-columns:1fr}
+ .opc{flex-direction:column;align-items:flex-start}
+ .fim .btn{width:100%}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}.btn{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="topo"><div class="wrap"><b>abertodigital<i>.</i></b><a class="v" href="../">← Voltar para a landing</a></div></header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <p class="rot">Proposta de implementação · Pacote Personalizado</p>
+      <h1>Di Costa Office &amp; School <em>no ar</em>, vendendo e atendendo.</h1>
+      <p class="lead">Uma estrutura digital completa para a Di Costa vender cadeiras escolares e de escritório: ser encontrada, passar confiança, responder na hora e não perder nenhum cliente depois da venda.</p>
+    </div>
+    <div class="preco">
+      <h3>Investimento</h3>
+      <div class="opc"><div><span style="font-weight:700">Implantação</span><small>Pagamento único</small></div><b>R$ 1.600</b></div>
+      <div class="opc rec"><div><span class="sel">Contrato de 12 meses</span><small>Mensalidade fixa</small></div><b>R$ 2.000<span>/mês</span></b></div>
+      <div class="opc"><div><span style="font-weight:700">Mensal</span><small>Sem fidelidade</small></div><b>R$ 2.500<span>/mês</span></b></div>
+      <p>A mensalidade só começa depois que a implantação estiver concluída. No contrato de 12 meses a economia é de R$ 6.000 no ano.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="rot">O que vamos entregar</p>
+    <h2>Pacote Personalizado:<br>tudo o que está incluído.</h2>
+    <p class="sub" style="margin-top:16px">Uma estrutura completa para uma fábrica que vende em volume, com tudo funcionando junto.</p>
+    <article class="bloco p lista">
+<div class="grp rv"><header><h3>Presença e confiança</h3><p>Para a Di Costa ser encontrada e passar segurança.</p></header><ul class="itens"><li><b>Perfil no Google</b><span>otimizado e verificado</span></li><li><b>Site com botão de WhatsApp</b><span>domínio no 1º ano e hospedagem</span></li><li><b>Logo e identidade visual</b></li><li><b>Agendamento, orçamento e pedidos online</b><span>lojinha virtual</span></li><li><b>Depoimentos, recompensas e indicações</b></li></ul></div>
+<div class="grp rv"><header><h3>Atendimento e vendas</h3><p>A IA atende, a equipe acompanha e nenhum contato fica sem resposta.</p></header><ul class="itens"><li><b>Atendimento e vendas com IA</b><span>no WhatsApp, Instagram, Messenger e site</span></li><li><b>Parte social e e-mail na mesma caixa</b><span>e-mail opcional</span></li><li><b>WhatsApp Business</b><span>com catálogo e respostas rápidas</span></li><li><b>ManyChat</b><span>marketing automatizado e promoções relâmpago</span></li><li><b>Chatbot de menu</b></li><li><b>IA que aprende com o negócio</b><span>e sugere melhorias para aprovação</span></li><li><b>5.000 ações de IA por mês</b></li></ul></div>
+<div class="grp rv"><header><h3>Gestão e relacionamento</h3><p>Tudo organizado no AbertoCore, do primeiro contato à recompra.</p></header><ul class="itens"><li><b>AbertoCore com assistente de IA</b><span>para a equipe</span></li><li><b>Até 10 usuários</b><span>com opção de aumentar</span></li><li><b>Funis Kanban personalizados</b><span>até 5, como novos clientes e pós-venda</span></li><li><b>Lembretes automáticos e agendamento</b></li><li><b>Dashboard completo</b></li><li><b>Personalização do CRM</b></li></ul></div>
+<div class="grp rv"><header><h3>Operação e acompanhamento</h3><p>Para a estrutura acompanhar o crescimento da fábrica.</p></header><ul class="itens"><li><b>Emissão de notas</b></li><li><b>Integração com pedidos e estoque</b></li><li><b>1º mês de acompanhamento</b><span>com reunião e relatório mensal do Google</span></li><li><b>1 hora de consultoria por mês</b></li><li><b>1 alteração ou ajuste por mês no site</b></li><li><b>Ajustes sob medida</b><span>para a operação da Di Costa</span></li></ul></div>
+    </article>
+  </div>
+</section>
+
+<section class="dia">
+  <div class="wrap">
+    <p class="rot">Como funciona no dia a dia</p>
+    <h2>Do primeiro contato à recompra.</h2>
+    <p class="sub" style="margin-top:16px">Um exemplo de como um pedido de escola ou escritório percorre a estrutura.</p>
+    <div class="dia-g">
+      <div class="rv"><i>1</i><h3>Ser encontrada</h3><p>O comprador procura cadeira escolar ou de escritório no Google e encontra o perfil e a landing da Di Costa.</p></div>
+      <div class="rv"><i>2</i><h3>Passar confiança</h3><p>Garantia de 5 anos, fábrica própria, linhas de produto claras e avaliações reais à vista.</p></div>
+      <div class="rv"><i>3</i><h3>Ser escolhida</h3><p>A IA responde na hora no WhatsApp, entende o ambiente e a quantidade e leva ao pedido de amostra ou orçamento.</p></div>
+      <div class="rv"><i>4</i><h3>Ser lembrada</h3><p>O CRM guarda o histórico, lembra a equipe de voltar a falar e organiza indicações e recompra.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="rot">Investimento</p>
+    <h2>Implantação e mensalidade.</h2>
+    <div class="inv-g tres">
+      <div class="plano rv">
+        <h3>1. Implantação</h3>
+        <div class="v">R$ 1.600</div>
+        <p>Pagamento único, em duas partes.</p>
+        <ul><li>50% no fechamento do contrato</li><li>50% depois de finalizada a implantação</li><li>Prazo de implantação: 30 dias úteis</li></ul>
+      </div>
+      <div class="plano rec rv">
+        <span class="tg">Melhor valor</span>
+        <h3>2. Contrato de 12 meses</h3>
+        <div class="v">R$ 2.000<span>/mês</span></div>
+        <p>R$ 24.000 no ano, com mensalidade fixa.</p>
+        <ul><li>Todos os itens da proposta</li><li>R$ 500 a menos por mês que o plano mensal</li><li>Economia de R$ 6.000 em 12 meses</li></ul>
+      </div>
+      <div class="plano rv">
+        <h3>2. Mensal</h3>
+        <div class="v">R$ 2.500<span>/mês</span></div>
+        <p>Sem fidelidade.</p>
+        <ul><li>Todos os itens da proposta</li></ul>
+      </div>
+    </div>
+    <p class="obs">Todos os valores em reais. A mensalidade só começa depois que a implantação estiver concluída: você paga para usar. Condições de pagamento e cancelamento ficam registradas em contrato.</p>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <p class="rot">Próximos passos</p>
+    <h2>Em três passos<br>a Di Costa está no ar.</h2>
+    <ol class="pas">
+      <li class="rv"><h3>Reunião de aprovação</h3><p>Revisamos a proposta, ajustamos os itens e definimos o cronograma.</p></li>
+      <li class="rv"><h3>Contrato e briefing</h3><p>Assinatura do contrato, pagamento de 50% da implantação e levantamento de produtos, fotos, textos e contatos.</p></li>
+      <li class="rv"><h3>Implantação</h3><p>Montamos tudo e treinamos a IA e a equipe. Ao concluir, vem o restante da implantação e a mensalidade começa.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="fim">
+  <div class="wrap">
+    <h2>Vamos colocar a <em>Di Costa Office &amp; School</em> para funcionar?</h2>
+    <p>Fale com a abertodigital para agendar a reunião de aprovação.</p>
+    <div class="cta">
+      <a class="btn" id="zap" href="https://wa.me/5511991233627">Falar com a abertodigital</a>
+      <a class="btn ghost" href="../">Rever a landing</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 abertodigital · Arujá, SP</span><span>Proposta de implementação · Di Costa Office &amp; School</span></div></footer>
+
+<script>
+(function(){
+  var z=document.getElementById('zap');
+  z.href='https://wa.me/5511991233627?text='+encodeURIComponent('Olá! Vi a proposta de implementação da Di Costa Office & School e quero agendar a reunião de aprovação.');
+  z.target='_blank';z.rel='noopener';
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.05});
+    [].forEach.call(document.querySelectorAll('.rv'),function(el){io.observe(el)});
+  }else{[].forEach.call(document.querySelectorAll('.rv'),function(el){el.classList.add('on')})}
+})();
+</script>
+</body>
+</html>
