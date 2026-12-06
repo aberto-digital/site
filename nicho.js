@@ -28,4 +28,24 @@
     };
     document.querySelectorAll('.conta input').forEach(function(i){i.addEventListener('input',calc)});calc();
   }
+  var gen=document.querySelectorAll('[data-conta]');
+  var R=function(v){return 'R$ '+Math.round(v).toLocaleString('pt-BR')};
+  var F={
+    beleza:function(v){var perda=v.cli*v.falta/100*v.tk, rec=perda*v.rec/100, ret=v.cli*v.volta/100*v.tk; return {a:perda,b:rec+ret,t:'Você perde hoje com faltas e quem não volta',u:'Recupera com lembrete e aviso de retorno',e:rec+ret-v.mens}},
+    manut:function(v){var perd=v.orc*v.lenta/100, rec=perd*v.rec/100*v.fecha/100*v.tk; return {a:perd*v.fecha/100*v.tk,b:rec,t:'Você deixa de fechar hoje por demora na resposta',u:'Recupera respondendo na hora',e:rec-v.mens}},
+    ind:function(v){var h=v.at*v.min/60*v.auto/100, eco=h*v.hora; return {a:v.at*v.min/60*v.hora,b:eco,t:'Custo mensal da equipe só em atendimento',u:'Horas e custo que a IA devolve para a equipe',e:eco-v.mens,h:h}}
+  };
+  gen.forEach(function(box){
+    var fn=F[box.getAttribute('data-conta')];
+    var calc=function(){
+      var v={};box.querySelectorAll('input[data-k]').forEach(function(i){v[i.getAttribute('data-k')]=Math.max(0,+i.value||0)});
+      var r=fn(v);
+      box.querySelector('[data-o=a]').textContent=R(r.a);
+      box.querySelector('[data-o=b]').textContent=R(r.b);
+      box.querySelector('[data-t=a]').textContent=r.t;box.querySelector('[data-t=b]').textContent=r.u;
+      box.querySelector('[data-o=e]').textContent=r.e>0?R(r.e)+' por mês':'Sem ganho nesse cenário';
+      box.querySelector('[data-o=ano]').textContent=r.e>0?'≈ '+R(r.e*12)+' por ano, já descontada a mensalidade'+(r.h?' ('+Math.round(r.h)+' h/mês devolvidas à equipe)':''):'Ajuste os números para o seu caso.';
+    };
+    box.querySelectorAll('input').forEach(function(i){i.addEventListener('input',calc)});calc();
+  });
 })();

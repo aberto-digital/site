@@ -93,3 +93,4 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
 @media(max-width:900px){.hero .wrap,.duas{grid-template-columns:1fr}.cards,.dor,.irmaos{grid-template-columns:1fr 1fr}.mes{grid-template-columns:1fr 1fr}.parceiro .grande{grid-template-columns:1fr}}
 @media(max-width:560px){.cards,.dor,.irmaos,.mes{grid-template-columns:1fr}.conta .campos,.conta .res{grid-template-columns:1fr}.flut span{display:none}.hero .botao{width:100%}.nav .voltar{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.botao{transition:none}}
+.parceiro .cabeca p{color:#c9d0de}
