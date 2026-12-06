@@ -681,7 +681,8 @@
   .duo .prod{grid-template-columns:1fr!important}.duo .auditoria{grid-template-columns:1fr!important}
   @media(max-width:1000px){.duo-grid{grid-template-columns:1fr}}
   .sobre-ab .core-grid{grid-template-areas:"apoio" "cta"!important;grid-template-columns:1fr!important}
-  .sobre-ab{padding-top:0}.sobre-ab .core-apoio{margin-top:0}
+  .sobre-ab{position:relative;z-index:2;margin-top:-100vh;margin-top:-100svh;min-height:100vh;min-height:100svh;padding:70px 0 40px;display:flex;align-items:center;opacity:0;pointer-events:none}.sobre-ab.ativo{pointer-events:auto}.sobre-ab>.wrap{width:100%}.sobre-ab .core-apoio{margin-top:0}
+  .abertura.estatica + .sobre-ab{margin-top:0;opacity:1;pointer-events:auto;min-height:0}
 </style>
 </head>
 <body>
@@ -1644,7 +1645,7 @@
   var porta = document.getElementById('porta');
   var escuro = document.getElementById('escuro');
   var frase = document.getElementById('abFrase');
-  var heroTxt = document.getElementById('abHero'), palcoCore = document.querySelector('.core-grid .palco'), campoCore = document.getElementById('campo');
+  var sobreAb = document.getElementById('sobre-ab'), heroTxt = document.getElementById('abHero'), palcoCore = document.querySelector('.core-grid .palco'), campoCore = document.getElementById('campo');
   function clamp(v){ return Math.max(0, Math.min(1, v)); }
   function suave(t){ return t * t * (3 - 2 * t); }
   function impacto(t){ var c1 = 2.2, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); }
@@ -1695,6 +1696,9 @@
     }
 
 
+    var h = clamp((p - 0.8) / 0.13);
+    sobreAb.style.opacity = h.toFixed(3);
+    sobreAb.classList.toggle('ativo', h > 0.6);
   }
   var pendente = false;
   window.addEventListener('scroll', function(){
