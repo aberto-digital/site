@@ -673,15 +673,9 @@
   .nd:hover .ver,.nd:focus-visible .ver{max-height:30px;opacity:1}
   .nichos .parc{margin-top:26px}
   @media(max-width:800px){.diag{flex-direction:column;height:auto;padding:0 20px}.nd{transform:none;height:240px;flex:none}.nd .img{inset:0;transform:none}.nd:hover .img{transform:scale(1.04)}.nd .in{transform:none;padding:0 20px 18px}.nd ul,.nd .ver{max-height:none;opacity:1}.nd ul{display:none}.nd:hover,.nd:focus-visible{flex:none}}
-  /* produções e auditoria na mesma faixa */
-  .duo{background:var(--navy);color:var(--papel);padding:clamp(48px,6vw,84px) 0}
-  .duo-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px);max-width:1360px;margin:0 auto;padding:0 24px;align-items:start}
-  .duo-a{background:#fff;color:var(--ink);border-radius:24px;padding:clamp(20px,3vw,36px);overflow:hidden}.duo-a h2,.duo-a h3{color:var(--ink)}.duo-a .cabeca p{color:var(--secundario)}
-  .duo-a,.duo-b{min-width:0}.duo-a .wrap,.duo-b .wrap{padding:0;max-width:none}
-  .duo .prod{grid-template-columns:1fr!important}.duo .auditoria{grid-template-columns:1fr!important}
-  @media(max-width:1000px){.duo-grid{grid-template-columns:1fr}}
   .sobre-ab .core-grid{grid-template-areas:"apoio" "cta"!important;grid-template-columns:1fr!important}
-  .sobre-ab{padding-top:0}.sobre-ab .core-apoio{margin-top:0}
+  .sobre-ab{position:relative;z-index:2;margin-top:-100vh;margin-top:-100svh;min-height:100vh;min-height:100svh;padding:70px 0 40px;display:flex;align-items:center;opacity:0;pointer-events:none}.sobre-ab.ativo{pointer-events:auto}.sobre-ab>.wrap{width:100%}.sobre-ab .core-apoio{margin-top:0}
+  .abertura.estatica + .sobre-ab{margin-top:0;opacity:1;pointer-events:auto;min-height:0}
 </style>
 </head>
 <body>
@@ -910,8 +904,7 @@
 </section>
 
 
-  <section class="duo"><div class="duo-grid">
-  <div id="producoes" class="producoes duo-a">
+  <section id="producoes" class="producoes">
     <div class="wrap">
       <div class="cabeca">
         <h2 data-i18n="hProd"></h2>
@@ -962,8 +955,9 @@
         </div>
       </div>
     </div>
-  </div>
-  <div class="faixa duo-b" id="auditoria">
+  </section>
+
+  <section class="faixa" id="auditoria">
     <div class="wrap auditoria">
       <div class="au-texto">
         <h2 data-i18n="hAud"></h2>
@@ -994,8 +988,8 @@
       </div>
       <div class="au-cta"><a class="botao wa" data-msg="msgAud" target="_blank" rel="noopener" data-i18n="btnAud"></a><span data-i18n="aCta"></span></div>
     </div>
-  </div>
-  </div></section>
+  </section>
+
 
   <section id="pacotes" class="faixa">
     <div class="wrap">
@@ -1060,7 +1054,6 @@
           </tbody>
           <tfoot>
             <tr class="prazo"><th scope="row" class="b" data-i18n="tPrazo"></th><td data-c="0" data-i18n="tPz0"></td><td data-c="1" data-i18n="tPz1"></td><td data-c="2" data-i18n="tPz2"></td></tr>
-            <tr class="pr impl"><th scope="row" class="b"><span data-i18n="tImpl"></span><small data-i18n="tImplS"></small></th><td data-c="0" data-impl="0"></td><td data-c="1" data-impl="1"></td><td data-c="2" data-impl="2"></td></tr>
             <tr class="pr mes"><th scope="row" class="b"><span data-i18n="tMes"></span><small data-i18n="tMesS"></small></th><td data-c="0" data-mes="0"></td><td data-c="1" data-mes="1"></td><td data-c="2" data-mes="2"></td></tr>
             <tr class="acoes"><th class="b"></th><td data-c="0"><a class="botao mini fantasma wa" data-msg="msgP1" target="_blank" rel="noopener" data-i18n="tQuero"></a></td><td data-c="1"><a class="botao mini wa" data-msg="msgP2" target="_blank" rel="noopener" data-i18n="tQuero"></a></td><td data-c="2"><a class="botao mini fantasma wa" data-msg="msgP3" target="_blank" rel="noopener" data-i18n="tQuero"></a></td></tr>
           </tfoot>
@@ -1644,7 +1637,7 @@
   var porta = document.getElementById('porta');
   var escuro = document.getElementById('escuro');
   var frase = document.getElementById('abFrase');
-  var heroTxt = document.getElementById('abHero'), palcoCore = document.querySelector('.core-grid .palco'), campoCore = document.getElementById('campo');
+  var sobreAb = document.getElementById('sobre-ab'), heroTxt = document.getElementById('abHero'), palcoCore = document.querySelector('.core-grid .palco'), campoCore = document.getElementById('campo');
   function clamp(v){ return Math.max(0, Math.min(1, v)); }
   function suave(t){ return t * t * (3 - 2 * t); }
   function impacto(t){ var c1 = 2.2, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); }
@@ -1695,6 +1688,9 @@
     }
 
 
+    var h = clamp((p - 0.8) / 0.13);
+    sobreAb.style.opacity = h.toFixed(3);
+    sobreAb.classList.toggle('ativo', h > 0.6);
   }
   var pendente = false;
   window.addEventListener('scroll', function(){
