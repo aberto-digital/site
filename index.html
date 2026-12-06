@@ -641,6 +641,19 @@
   /* sem animação: mostra a hero direto */
   .abertura.estatica{display:none}
   .abertura.estatica + .ab-hero{margin-top:0;opacity:1;pointer-events:auto}
+
+  /* faixas de segmento */
+  .nichos{background:var(--papel)}
+  .nichos .lista-n{display:grid;gap:14px}
+  .nicho-faixa{display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center;text-decoration:none;background:#fff;border:1px solid var(--linha-clara);border-radius:20px;padding:22px 28px;transition:transform .2s,box-shadow .2s,border-color .2s}
+  .nicho-faixa:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgb(16 26 44 / .12);border-color:var(--ink)}
+  .nicho-faixa .ico{width:58px;height:58px;border-radius:16px;background:var(--ink);display:grid;place-items:center;font-size:1.7rem}
+  .nicho-faixa h3{font-family:var(--display);font-size:1.3rem}
+  .nicho-faixa p{color:var(--secundario);font-size:.97rem;margin-top:2px}
+  .nicho-faixa .ver{font-weight:700;white-space:nowrap;color:var(--ceu)}
+  .nichos .parc{margin-top:26px;background:var(--ink);color:var(--papel);border-radius:20px;padding:24px 28px;display:flex;gap:18px;align-items:center}
+  .nichos .parc p{color:var(--papel);font-size:1.05rem}
+  @media(max-width:700px){.nicho-faixa{grid-template-columns:auto 1fr;padding:18px}.nicho-faixa .ver{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -667,6 +680,7 @@
       <svg class="logo" viewBox="0 0 320 56" aria-hidden="true"><use href="#g-icone"/><use href="#g-wm"/></svg>
     </a>
     <nav>
+      <a href="#nichos" data-i18n="nav8"></a>
       <a href="#servicos" data-i18n="nav1"></a>
       <a href="#producoes" data-i18n="nav5"></a>
       <a href="#pacotes" data-i18n="nav2"></a>
@@ -770,6 +784,22 @@
       </div>
     </div>
   </div>
+
+  <section id="nichos" class="nichos">
+<div class="wrap">
+<div class="cabeca">
+<h2 data-i18n="hNic"></h2>
+<p data-i18n="pNic"></p>
+</div>
+<div class="lista-n">
+<a class="nicho-faixa" href="/alimentos-bebidas/"><span class="ico" aria-hidden="true">🍔</span><div><h3 data-i18n="n1t"></h3><p data-i18n="n1d"></p></div><span class="ver" data-i18n="nVer"></span></a>
+<a class="nicho-faixa" href="/beleza-bem-estar/"><span class="ico" aria-hidden="true">💅</span><div><h3 data-i18n="n2t"></h3><p data-i18n="n2d"></p></div><span class="ver" data-i18n="nVer"></span></a>
+<a class="nicho-faixa" href="/manutencao-servicos/"><span class="ico" aria-hidden="true">🔧</span><div><h3 data-i18n="n3t"></h3><p data-i18n="n3d"></p></div><span class="ver" data-i18n="nVer"></span></a>
+<a class="nicho-faixa" href="/industrias-empresas/"><span class="ico" aria-hidden="true">🏭</span><div><h3 data-i18n="n4t"></h3><p data-i18n="n4d"></p></div><span class="ver" data-i18n="nVer"></span></a>
+</div>
+<div class="parc"><p data-i18n="nParc"></p></div>
+</div>
+  </section>
 
   <section id="servicos">
 <div class="wrap">
@@ -1152,6 +1182,12 @@
       c5: 'Sim, pode mandar pra mim. Agendado para sábado às 10h.',
       hSub: 'WhatsApp, Instagram e Facebook numa caixa só, com IA que responde, qualifica e agenda. A gente configura tudo para você.',
       kTagIa: 'IA · 24h',
+      hNic: 'Qual é o seu tipo de negócio?', pNic: 'Escolha o seu segmento e veja o que a abertodigital entrega para quem é como você.', nVer: 'Ver como funciona →', nav8: 'Segmentos',
+      n1t: 'Alimentos e bebidas', n1d: 'Cardápio digital com vídeo, pedidos sem comissão, fidelidade e pedido na mesa.',
+      n2t: 'Beleza, estética e bem-estar', n2d: 'Agendamento automático, lembretes de retorno, indicação e recompensas.',
+      n3t: 'Manutenção e serviços gerais', n3d: 'Catálogo de serviços com agendamento e atendimento automatizado.',
+      n4t: 'Indústrias e médias empresas', n4d: 'Captação de leads, CRM organizado e anúncios inteligentes com gestão profissional.',
+      nParc: 'Não somos só software com IA: somos parceiros do seu negócio. Todo mês, 1 reunião de consultoria e estratégia para avaliar o desempenho, ajustar o que for preciso e trazer novas ideias para o seu negócio crescer.',
       hProd2: 'O AbertoCore atende, organiza e mostra o resultado.', pProd2: 'O atendimento com IA da abertodigital. Uma tela só, sem sistema complicado.',
       c1t: 'IA que atende 24h', c1d: 'Responde, qualifica e agenda sozinha. Você entra só quando precisa.',
       c2t: 'Todos os canais numa caixa', c2d: 'WhatsApp, Instagram, Facebook e e-mail no mesmo lugar.',
@@ -1312,6 +1348,12 @@
       c5: 'Yes, send it to me. Booked for Saturday at 10am.',
       hSub: 'WhatsApp, Instagram and Facebook in one inbox, with AI that answers, qualifies and books. We set everything up for you.',
       kTagIa: 'AI · 24/7',
+      hNic: 'What kind of business do you run?', pNic: 'Pick your industry and see what abertodigital delivers for businesses like yours.', nVer: 'See how it works →', nav8: 'Industries',
+      n1t: 'Food and beverage', n1d: 'Digital menu with video, commission-free orders, loyalty and table ordering.',
+      n2t: 'Beauty, aesthetics and wellness', n2d: 'Automatic booking, return reminders, referrals and rewards.',
+      n3t: 'Maintenance and general services', n3d: 'Service catalog with booking and automated customer service.',
+      n4t: 'Industry and mid-size companies', n4d: 'Lead capture, organized CRM and smart ads with professional management.',
+      nParc: 'We are not just AI software: we are your business partner. Every month, 1 consulting and strategy meeting to review performance, adjust what is needed and bring new ideas to grow your business.',
       hProd2: 'AbertoCore answers, organizes and shows results.', pProd2: 'abertodigital AI customer service. One screen, no complicated system.',
       c1t: 'AI that answers 24/7', c1d: 'Answers, qualifies and books on its own. You step in only when needed.',
       c2t: 'Every channel in one inbox', c2d: 'WhatsApp, Instagram, Facebook and email in one place.',
