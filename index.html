@@ -1567,12 +1567,13 @@
     /* No plano de 12 meses a implantação é diluída: parcela = implantação ÷ 12 + mensalidade com 30% de desconto (EUA em US$) */
     var en = L === 'en', P = en ? PRECOS_EN : PRECOS;
     function din(v){ return en ? 'US$ ' + v.toLocaleString('en-US', {minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2}) : reais(v); }
-    document.querySelectorAll('[data-impl-txt]').forEach(function(e){ e.innerHTML = en ? 'setup spread over 12 months, nothing upfront' : 'implantação diluída em 12 meses, nada à vista'; });
+    document.querySelectorAll('[data-impl-txt]').forEach(function(e){ e.innerHTML = ''; });
     document.querySelectorAll('[data-impl]').forEach(function(e){ e.innerHTML = en ? 'included in the monthly payments' : 'incluída nas parcelas'; });
     document.querySelectorAll('[data-mes]').forEach(function(e){
-      var p = P[+e.getAttribute('data-mes')], m = Math.round(p[1] * (1 - DESC[planoSel]) * 100) / 100, tot = Math.round((p[0] / 12 + m) * 100) / 100;
-      e.innerHTML = en ? '<small>12 payments of</small> ' + din(tot) + '<em>or ' + din(p[0]) + ' setup + ' + din(m) + '/mo</em>'
-        : '<small>12x de</small> ' + din(tot) + '<em>ou ' + din(p[0]) + ' de implantação + ' + din(m) + '/mês</em>';
+      var k = +e.getAttribute('data-mes'), p = P[k], m = Math.round(p[1] * (1 - DESC[planoSel]) * 100) / 100, tot = Math.round((p[0] / 12 + m) * 100) / 100;
+      /* o Personalizado vale "a partir de": depende da customização */
+      var pre = k === 2 ? (en ? 'from ' : 'a partir de ') : '';
+      e.innerHTML = '<small>' + pre + (en ? '12x of' : '12x de') + '</small> ' + din(tot);
     });
     document.getElementById('mods').innerHTML = MODS.map(function(m){ return '<li><b>' + (L === 'en' ? m[1] : m[0]) + '</b><span>' + (L === 'en' ? m[3] : m[2]) + '</span></li>'; }).join('');
   }
