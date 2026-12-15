@@ -40,7 +40,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .hero p.sub{color:var(--mut);font-size:1.15rem;max-width:46ch;margin:22px 0 30px}
 .hero h1 em{font-style:normal;color:var(--lar)}
 .cta{display:flex;gap:12px;flex-wrap:wrap}
-.hero .arte{aspect-ratio:1;max-width:520px;width:100%;margin-inline:auto}
+.hero .arte{height:auto;align-self:center;aspect-ratio:1;max-width:520px;width:100%;margin-inline:auto;object-fit:cover;border-radius:28px;box-shadow:0 30px 80px rgb(255 106 19 / .25),0 0 0 1px var(--linha)}
 .ent{animation:ent .8s cubic-bezier(.2,.7,.2,1) both}.ent.d1{animation-delay:.08s}.ent.d2{animation-delay:.16s}.ent.d3{animation-delay:.24s}
 @keyframes ent{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 .dif{padding:0;background:var(--bg2);border-block:1px solid var(--linha)}
@@ -53,8 +53,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .prod{background:var(--bg2);border:1px solid var(--linha);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .25s,transform .25s}
 .prod:hover{border-color:rgb(255 106 19 / .6);transform:translateY(-3px)}
 .prod .ph{aspect-ratio:16/10;background:radial-gradient(circle at 50% 60%,#2a2a2e,#121214);display:grid;place-items:center;position:relative}
-.prod .ph svg{width:62%;height:auto;max-height:90%}
-.prod .tag{position:absolute;top:12px;left:12px;background:var(--lar);color:#120700;font:700 .7rem Inter;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:99px}
+.prod .ph img{width:100%;height:100%;object-fit:cover}.prod .ph{overflow:hidden}.prod .ph:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgb(21 21 23 / .55))}
+.prod .tag{z-index:1;position:absolute;top:12px;left:12px;background:var(--lar);color:#120700;font:700 .7rem Inter;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:99px}
 .prod .cp{padding:20px 20px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
 .prod ul{list-style:none;padding:0;color:var(--mut);font-size:.92rem;display:grid;gap:2px}.prod li:before{content:"✓ ";color:var(--lar);font-weight:700}
 .prod .pr{margin-top:auto;padding-top:10px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
@@ -127,9 +127,20 @@ footer{padding:26px 0;color:var(--mut);font-size:.88rem;background:var(--bg)}foo
 .pop-n{display:block;margin:12px auto 0;background:none;border:0;color:#9aa6bb;cursor:pointer;font:inherit;font-size:14px;text-decoration:underline}
 @keyframes popin{from{transform:translateY(24px);opacity:0}to{opacity:1}}
 @media(min-width:700px){.pop{align-items:center}}
+/* chat */
+.cbolha{position:fixed;right:18px;bottom:18px;z-index:90;width:60px;height:60px;border-radius:50%;border:0;background:var(--lar);color:#120700;font-size:26px;cursor:pointer;box-shadow:0 10px 30px rgb(0 0 0 / .5);display:grid;place-items:center;transition:transform .2s}.cbolha:hover{transform:scale(1.06)}
+.chat{padding:0;position:fixed;right:18px;bottom:92px;z-index:95;width:min(380px,calc(100vw - 24px));height:min(560px,calc(100dvh - 120px));background:var(--bg2);border:1px solid var(--linha);border-radius:20px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 30px 80px rgb(0 0 0 / .6);animation:sl2 .25s cubic-bezier(.2,.7,.2,1)}.chat[hidden]{display:none}
+@keyframes sl2{from{transform:translateY(16px);opacity:0}to{opacity:1}}
+.chat .ct{flex:none;display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--linha)}.chat .ct img{width:36px;height:36px;border-radius:50%}.chat .ct b{display:block;font-size:.95rem;line-height:1.2}.chat .ct small{color:var(--zap);font-size:.75rem}
+.chat .ct button{margin-left:auto;width:36px;height:36px;border-radius:50%;border:0;background:var(--bg3);color:var(--ink);font-size:20px;cursor:pointer}
+.chat .fio{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:8px}
+.chat .fio .m{max-width:86%;white-space:pre-wrap}.chat .fio .m.c{background:var(--lar);color:#120700;align-self:flex-end;border-radius:14px;border-bottom-right-radius:4px}.chat .fio .m.b{background:var(--bg3);align-self:flex-start;border-bottom-left-radius:4px}
+.chat form{flex:none;display:flex;gap:8px;padding:10px;border-top:1px solid var(--linha)}.chat input{flex:1;min-width:0;min-height:46px;padding:0 14px;border-radius:99px;background:var(--bg);border:1px solid var(--linha);color:var(--ink);font:500 16px Inter}
+.chat form button{width:46px;height:46px;border-radius:50%;border:0;background:var(--lar);color:#120700;font-size:18px;cursor:pointer}
+.chat .nt{text-align:center;color:var(--mut);font-size:.7rem;padding:0 10px 8px}.chat .nt a{color:var(--lar2)}
 .barra{display:none}
 @media(max-width:900px){.nav nav{display:none}.nav .cartbtn{margin-left:auto}.hero .hg,.ia .wrap,.fim .wrap{grid-template-columns:1fr}.hero .hg{min-height:0}.hero .arte{max-width:340px;order:-1}.dif ul{grid-template-columns:1fr 1fr}.dif li:nth-child(3){border-left:0}.dif li:nth-child(n+3){border-top:1px solid var(--linha)}.passos{grid-template-columns:1fr}.apl .grid{grid-template-columns:1fr 1fr}}
-@media(max-width:760px){.pband .pt{grid-template-columns:1fr}.pband .pbtn{width:100%}.cta .btn{width:100%}.grade{grid-template-columns:1fr}.brand{font-size:1.1rem}
+@media(max-width:760px){.cbolha{bottom:84px;right:14px;width:56px;height:56px}.chat{right:8px;left:8px;width:auto;bottom:150px;height:min(520px,calc(100dvh - 170px))}.pband .pt{grid-template-columns:1fr}.pband .pbtn{width:100%}.cta .btn{width:100%}.grade{grid-template-columns:1fr}.brand{font-size:1.1rem}
  .barra{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--linha)}.barra .btn{min-height:48px;padding:0 12px;font-size:.95rem}body{padding-bottom:70px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ent,.gav .pn,.pcard{animation:none}.btn,.prod{transition:none}}
 </style>
@@ -150,7 +161,7 @@ footer{padding:26px 0;color:var(--mut);font-size:.88rem;background:var(--bg)}foo
     <p class="sub ent d1">Cabo de rack, cabo manga e cabos de energia para residências, comércio, indústria e obras. Monte seu pedido aqui e finalize pelo WhatsApp. Enviamos para todo o Brasil.</p>
     <div class="cta ent d2"><a class="btn" href="#loja">Montar meu pedido</a><a class="btn ghost" data-wa="Olá! Vim pelo site da Japa Fios e Cabos e quero um orçamento." href="#">Falar no WhatsApp</a></div>
   </div>
-  <svg class="arte ent d2" viewBox="0 70 400 300" role="img" aria-label="Rolos de cabo elétrico laranja, preto e branco"><use href="#ilu-energia"/></svg>
+  <img class="arte ent d2" src="img/hero.jpg" width="900" height="900" alt="Rolo de cabo elétrico laranja (foto ilustrativa)">
 </div></section>
 
 <section class="dif" aria-label="Diferenciais"><div class="wrap"><ul>
@@ -186,7 +197,7 @@ footer{padding:26px 0;color:var(--mut);font-size:.88rem;background:var(--bg)}foo
       <li>Passa o pedido pronto para o Japa continuar a conversa</li>
       <li>Lembra o cliente que pediu orçamento e não respondeu</li>
     </ul>
-    <a class="btn zap" data-wa="Olá! Quero testar o atendimento do WhatsApp." href="#">Testar no WhatsApp</a>
+    <div class="cta"><button class="btn" type="button" data-chat>Conversar aqui no site</button><a class="btn zap" data-wa="Olá! Quero testar o atendimento do WhatsApp." href="#">Testar no WhatsApp</a></div>
   </div>
   <div class="fone" aria-label="Exemplo de conversa">
     <div class="top"><img src="img/logo.png" alt="" width="34" height="34"><div>Japa Fios e Cabos<small>atendimento com IA · online</small></div></div>
@@ -225,7 +236,7 @@ footer{padding:26px 0;color:var(--mut);font-size:.88rem;background:var(--bg)}foo
   <div class="cta" style="flex-direction:column;align-items:stretch"><a class="btn" data-wa="Olá! Vim pelo site da Japa Fios e Cabos e quero um orçamento." href="#">WhatsApp (11) 97737-5168</a><a class="btn" style="background:transparent;color:#120700" href="https://instagram.com/japafiosecabos_" target="_blank" rel="noopener">@japafiosecabos_</a></div>
 </div></section>
 </main>
-<footer><div class="wrap"><span>© Japa Fios e Cabos · São Paulo, SP</span><span>Energia • Som automotivo</span></div></footer>
+<footer><div class="wrap"><span>© Japa Fios e Cabos · São Paulo, SP</span><span>Energia • Som automotivo · Fotos ilustrativas: Unsplash</span></div></footer>
 
 <aside class="pband" aria-label="Proposta da abertodigital"><div class="pw"><div class="pt"><div>
   <p class="rot">PROPOSTA DA ABERTODIGITAL</p>
@@ -248,6 +259,14 @@ footer{padding:26px 0;color:var(--mut);font-size:.88rem;background:var(--bg)}foo
   </form>
 </div></div>
 
+<button class="cbolha" type="button" data-chat aria-label="Conversar com a Japa" id="cbolha">💬</button>
+<section class="chat" id="chat" aria-label="Chat da Japa Fios e Cabos" hidden>
+  <div class="ct"><img src="img/logo.png" alt="" width="36" height="36"><div><b>Japa Fios e Cabos</b><small>● atendimento com IA</small></div><button type="button" aria-label="Fechar chat" data-cx>&times;</button></div>
+  <div class="fio" id="fio" aria-live="polite"></div>
+  <form id="cf"><input id="ci" autocomplete="off" maxlength="400" placeholder="Escreva sua mensagem" aria-label="Mensagem"><button aria-label="Enviar">➤</button></form>
+  <p class="nt">IA em demonstração · <a data-wa="Olá! Vim pelo site da Japa Fios e Cabos." href="#">falar com a equipe no WhatsApp</a></p>
+</section>
+
 <div class="pop" id="pop" role="dialog" aria-modal="true" aria-labelledby="pop-t" hidden><div class="pcard">
   <button class="pop-x" type="button" aria-label="Fechar" data-pc>&times;</button>
   <p class="rot">PROPOSTA DA ABERTODIGITAL</p>
@@ -257,35 +276,23 @@ footer{padding:26px 0;color:var(--mut);font-size:.88rem;background:var(--bg)}foo
   <button class="pop-n" type="button" data-pc>Agora não</button>
 </div></div>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-  <g id="ilu-energia"><ellipse cx="200" cy="340" rx="150" ry="22" fill="#000" opacity=".45"/>
-    <g transform="translate(70 190)"><ellipse cx="0" cy="90" rx="56" ry="18" fill="#c94a00"/><rect x="-56" y="0" width="112" height="90" fill="#FF6A13"/><ellipse cx="0" cy="0" rx="56" ry="18" fill="#ff8a3d"/><ellipse cx="0" cy="0" rx="32" ry="9" fill="#6b2400"/></g>
-    <g transform="translate(330 200)"><ellipse cx="0" cy="80" rx="52" ry="17" fill="#1b1b1d"/><rect x="-52" y="0" width="104" height="80" fill="#2a2a2d"/><ellipse cx="0" cy="0" rx="52" ry="17" fill="#3a3a3e"/><ellipse cx="0" cy="0" rx="30" ry="8" fill="#0b0b0c"/></g>
-    <g transform="translate(200 250)"><ellipse cx="0" cy="70" rx="108" ry="34" fill="#cfcac2"/><rect x="-108" y="-10" width="216" height="80" fill="#ece8e1"/><ellipse cx="0" cy="-10" rx="108" ry="34" fill="#faf7f2"/><ellipse cx="0" cy="-10" rx="64" ry="18" fill="#6b6962"/><ellipse cx="0" cy="-10" rx="48" ry="13" fill="#2a2a2d"/>
-      <path d="M-100 8q100 36 200 0" stroke="#d6d1c8" stroke-width="2" fill="none"/><path d="M-100 34q100 36 200 0" stroke="#d6d1c8" stroke-width="2" fill="none"/></g>
-</g>
-  <g id="ilu-rack"><ellipse cx="200" cy="300" rx="150" ry="14" fill="#000" opacity=".4"/>
-    <path d="M30 210q70-60 150 0" stroke="#1b1b1d" stroke-width="40" fill="none" stroke-linecap="round"/><path d="M30 210q70-60 150 0" stroke="#3a3a3e" stroke-width="6" fill="none" transform="translate(0 -10)"/>
-    <g stroke-linecap="round" fill="none" stroke-width="9"><path d="M170 190q70-30 150-60" stroke="#e8e6e0"/><path d="M172 200q70-8 150-10" stroke="#d93a2b"/><path d="M172 210q70 14 150 30" stroke="#2f6fed"/><path d="M170 220q70 36 150 80" stroke="#2fa84f"/></g></g>
-</defs></svg>
-
 <script>
 (function(){
   var NUM='5511977375168';
   /* Produtos: preco em R$ por metro. Deixe null enquanto a tabela não existe (vira pedido de orçamento). */
   var P=[
-    {id:'rack2',nome:'Cabo de rack 2 vias',tag:'Mais pedido',ilu:'rack',lista:['Condutores de cobre','Isolamento de PVC','Alta flexibilidade','Para iluminação e som'],preco:null},
-    {id:'rack5',nome:'Cabo de rack 5 vias',ilu:'rack',lista:['Condutores de cobre','Isolamento de PVC','Alta flexibilidade','Diversos comprimentos'],preco:null},
-    {id:'rack9',nome:'Cabo de rack 9 vias',ilu:'rack',lista:['Nove condutores de cobre','Isolamento de PVC','Para instalações profissionais','Diversos comprimentos'],preco:null},
-    {id:'manga',nome:'Cabo manga',tag:'Disponível',ilu:'energia',lista:['Agrupa vários fios em um só','Resistente à abrasão','Fácil instalação','Cor branca, diversos diâmetros'],preco:null},
-    {id:'energia',nome:'Cabos de energia',ilu:'energia',lista:['Condutores de cobre','Isolamento de PVC','Diversas bitolas','Conformidade com as normas'],preco:null}
+    {id:'rack2',nome:'Cabo de rack 2 vias',tag:'Mais pedido',img:'img/rack2.jpg',lista:['Condutores de cobre','Isolamento de PVC','Alta flexibilidade','Para iluminação e som'],preco:null},
+    {id:'rack5',nome:'Cabo de rack 5 vias',img:'img/rack5.jpg',lista:['Condutores de cobre','Isolamento de PVC','Alta flexibilidade','Diversos comprimentos'],preco:null},
+    {id:'rack9',nome:'Cabo de rack 9 vias',img:'img/rack9.jpg',lista:['Nove condutores de cobre','Isolamento de PVC','Para instalações profissionais','Diversos comprimentos'],preco:null},
+    {id:'manga',nome:'Cabo manga',tag:'Disponível',img:'img/manga.jpg',lista:['Agrupa vários fios em um só','Resistente à abrasão','Fácil instalação','Cor branca, diversos diâmetros'],preco:null},
+    {id:'energia',nome:'Cabos de energia',img:'img/energia.jpg',lista:['Condutores de cobre','Isolamento de PVC','Diversas bitolas','Conformidade com as normas'],preco:null}
   ];
   var cart={},$=function(s){return document.querySelector(s)};
   var brl=function(v){return 'R$ '+v.toFixed(2).replace('.',',')};
   var grade=$('#grade');
   P.forEach(function(p){
     var d=document.createElement('article');d.className='prod';
-    d.innerHTML='<div class="ph">'+(p.tag?'<span class="tag">'+p.tag+'</span>':'')+'<svg viewBox="0 0 400 340" role="img" aria-label="'+p.nome+'"><use href="#ilu-'+p.ilu+'"/></svg></div>'+
+    d.innerHTML='<div class="ph">'+(p.tag?'<span class="tag">'+p.tag+'</span>':'')+'<img src="'+p.img+'" width="800" height="500" loading="lazy" alt="'+p.nome+' (foto ilustrativa)"></div>'+
       '<div class="cp"><h3>'+p.nome+'</h3><ul>'+p.lista.map(function(l){return '<li>'+l+'</li>'}).join('')+'</ul>'+
       '<div class="pr"><div><b>'+(p.preco?brl(p.preco)+' / metro':'Sob consulta')+'</b><small>Informe os metros</small></div>'+
       '<div class="qtd"><button type="button" data-m aria-label="Menos">−</button><input type="number" inputmode="numeric" min="1" step="1" value="10" aria-label="Metros de '+p.nome+'"><button type="button" data-p aria-label="Mais">+</button></div></div>'+
@@ -332,13 +339,31 @@ footer{padding:26px 0;color:var(--mut);font-size:.88rem;background:var(--bg)}foo
     window.open('https://wa.me/'+NUM+'?text='+encodeURIComponent(t),'_blank','noopener');
   });
   [].forEach.call(document.querySelectorAll('[data-wa]'),function(a){a.href='https://wa.me/'+NUM+'?text='+encodeURIComponent(a.getAttribute('data-wa'));a.target='_blank';a.rel='noopener'});
+
+  /* chat com IA (API do AbertoCore; sem rede, responde com mensagem pronta e leva ao WhatsApp) */
+  var ch=$('#chat'),fio=$('#fio'),ci=$('#ci'),hist=[],ocupado=false,nCli=0;
+  var PRONTA='Oi! Agora estou com muitas mensagens. Monte seu pedido na loja aqui no site e envie pelo WhatsApp: a equipe confirma valores e prazo.';
+  function bolha(de,t){var d=document.createElement('div');d.className='m '+(de==='cli'?'c':'b');d.textContent=t;fio.appendChild(d);fio.scrollTop=fio.scrollHeight;return d}
+  function chatAbre(){ch.hidden=false;$('#cbolha').hidden=true;if(!hist.length){var t='Oi! Sou o atendente virtual da Japa Fios e Cabos. Posso te ajudar a escolher o cabo? Me conta onde vai usar e quantos metros precisa.';hist.push({de:'ia',txt:t});bolha('ia',t)}ci.focus()}
+  function chatFecha(){ch.hidden=true;$('#cbolha').hidden=false}
+  [].forEach.call(document.querySelectorAll('[data-chat]'),function(b){b.addEventListener('click',chatAbre)});
+  ch.querySelector('[data-cx]').addEventListener('click',chatFecha);
+  $('#cf').addEventListener('submit',function(e){
+    e.preventDefault();var t=ci.value.trim();if(!t||ocupado)return;ci.value='';
+    hist.push({de:'cli',txt:t});bolha('cli',t);nCli++;ocupado=true;var esp=bolha('ia','…');
+    var fim=function(r){esp.textContent=r;hist.push({de:'ia',txt:r});ocupado=false;fio.scrollTop=fio.scrollHeight};
+    if(nCli>20){fim(PRONTA);return}
+    var ctl=new AbortController(),to=setTimeout(function(){ctl.abort()},20000);
+    fetch('https://api.abertodigital.com/api/experiencia/ia',{method:'POST',headers:{'Content-Type':'application/json'},signal:ctl.signal,body:JSON.stringify({n:'cabos',nome:'Japa Fios e Cabos',cidade:'São Paulo',l:'pt',msgs:hist.slice(-12).filter(function(m,i,a){return !(i===0&&m.de==='ia')||a.length===1})})})
+      .then(function(r){return r.ok?r.json():null}).then(function(j){clearTimeout(to);fim((j&&j.texto)||PRONTA)}).catch(function(){clearTimeout(to);fim(PRONTA)});
+  });
   var pop=$('#pop'),shown=false,seen=false;
   try{seen=sessionStorage.getItem('pbanner')==='1'}catch(e){}
   function pf(){pop.hidden=true;try{sessionStorage.setItem('pbanner','1')}catch(e){}}
-  function pa(){if(shown||seen||!g.hidden)return;shown=true;pop.hidden=false;pop.querySelector('.pbtn').focus()}
+  function pa(){if(shown||seen||!g.hidden||!ch.hidden)return;shown=true;pop.hidden=false;pop.querySelector('.pbtn').focus()}
   [].forEach.call(pop.querySelectorAll('[data-pc]'),function(b){b.addEventListener('click',pf)});
   pop.addEventListener('click',function(e){if(e.target===pop)pf()});
-  document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;if(!pop.hidden)pf();else if(!g.hidden)fecha()});
+  document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;if(!pop.hidden)pf();else if(!g.hidden)fecha();else if(!ch.hidden)chatFecha()});
   window.addEventListener('scroll',function(){var d=document.documentElement;if(window.scrollY>200&&window.innerHeight+window.scrollY>=d.scrollHeight-40)pa()},{passive:true});
   draw();
 })();
