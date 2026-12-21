@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Proposta privada: não indexar -->
+<meta name="robots" content="noindex, nofollow">
+<title>Proposta de implementação | Nicole</title>
+<meta name="description" content="Proposta da abertodigital para Nicole: página, atendimento por IA e gestão de anúncios.">
+<meta name="theme-color" content="#101A2C">
+<link rel="icon" href="data:," type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Proposta da abertodigital: azul-noite, âmbar e céu, sobre base clara */
+:root{--ink:#101A2C;--navy:#1E3050;--slate:#384358;--ambar:#FFB020;--ambar-esc:#9A6400;--ceu:#2F6FED;--papel:#F6F7F9;--branco:#fff;--mut:#5A6579;--linha:rgb(16 26 44 / .13);--zap:#1FAF5A;--r:22px;color-scheme:light}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--papel);color:var(--ink);font:400 1.0625rem/1.6 Inter,system-ui,sans-serif;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;font-stretch:80%;font-weight:800;line-height:1.04;letter-spacing:-.01em;text-wrap:balance}
+h1{font-size:clamp(2.4rem,6vw,4.4rem);text-transform:uppercase}
+h2{font-size:clamp(1.9rem,4vw,2.9rem);text-transform:uppercase}
+h3{font-size:1.25rem;font-stretch:90%}
+em{font-style:normal;color:var(--ambar)}
+.wrap{width:min(1120px,100% - 32px);margin-inline:auto}
+.rot{font:700 .78rem Inter;letter-spacing:.16em;text-transform:uppercase;color:var(--ceu);margin-bottom:14px}
+.sub{color:var(--mut);max-width:60ch;font-size:1.1rem}
+section{padding:clamp(52px,8vw,92px) 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;border-radius:99px;background:var(--ambar);color:var(--ink);font:700 1rem Inter;text-decoration:none;border:2px solid var(--ambar);transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:#fff;border-color:rgb(255 255 255 / .5)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--ceu);outline-offset:3px}
+
+.topo{background:var(--ink);color:#fff}
+.topo .wrap{display:flex;align-items:center;gap:16px;height:64px}
+.topo b{font:800 1.15rem Archivo;font-stretch:80%;letter-spacing:.02em}
+.topo b i{font-style:normal;color:var(--ambar)}
+.topo a.v{margin-left:auto;color:#c3cad8;text-decoration:none;font-size:.92rem}
+.topo a.v:hover{color:#fff}
+
+.hero{background:var(--ink);color:#fff;padding:clamp(44px,7vw,88px) 0 clamp(52px,8vw,96px)}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,5vw,64px);align-items:center}
+.hero .rot{color:var(--ambar)}
+.hero p.lead{color:#c3cad8;font-size:1.15rem;max-width:50ch;margin:22px 0 0}
+.preco{background:var(--navy);border:1px solid rgb(255 255 255 / .14);border-radius:28px;padding:30px;box-shadow:0 40px 60px -36px #000}
+.preco h3{font:700 .78rem Inter;letter-spacing:.14em;text-transform:uppercase;color:#aab3c5;margin-bottom:18px}
+.opc{display:flex;justify-content:space-between;align-items:center;gap:16px;border:1px solid rgb(255 255 255 / .16);border-radius:18px;padding:18px 20px}
+.opc+.opc{margin-top:12px}
+.opc small{display:block;color:#aab3c5;font-size:.86rem}
+.opc b{display:block;font:800 1.9rem/1 Archivo;font-stretch:80%;white-space:nowrap}
+.opc b span{font:600 .9rem Inter}
+.opc.rec{background:var(--ambar);color:var(--ink);border-color:var(--ambar)}
+.opc.rec small{color:#4b3500}
+.opc .sel{font:700 .66rem Inter;letter-spacing:.1em;text-transform:uppercase;background:var(--ink);color:var(--ambar);border-radius:99px;padding:3px 10px;display:inline-block;margin-bottom:6px}
+.preco p{margin-top:16px;font-size:.9rem;color:#aab3c5}
+
+/* o que entregamos */
+.ent-g{display:grid;gap:18px;margin-top:40px}
+.bloco{background:var(--branco);border:1px solid var(--linha);border-radius:var(--r);padding:clamp(22px,3vw,34px);display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(20px,4vw,48px)}
+.bloco header p{color:var(--mut);margin-top:10px;font-size:.98rem}
+.bloco .tag{display:inline-block;font:700 .68rem Inter;letter-spacing:.1em;text-transform:uppercase;border-radius:99px;padding:4px 12px;margin-bottom:12px;background:rgb(47 111 237 / .12);color:var(--ceu)}
+.bloco.s .tag{background:rgb(255 176 32 / .22);color:var(--ambar-esc)}
+.bloco.p{background:var(--ink);color:#fff;border-color:var(--ink)}
+.bloco.p header p{color:#aab3c5}
+.bloco.p .tag{background:var(--ambar);color:var(--ink)}
+.itens{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 28px;align-content:start}
+.itens li{position:relative;padding-left:30px;font-size:.98rem}
+.itens li:before{content:"";position:absolute;left:0;top:3px;width:20px;height:20px;border-radius:50%;background:var(--ceu) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+.bloco.s .itens li:before{background-color:var(--ambar);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23101A2C' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.bloco.p .itens li:before{background-color:var(--ambar);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23101A2C' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.itens li b{font-weight:700}
+.itens li span{display:block;font-size:.88rem;color:var(--mut)}
+.bloco.p .itens li span{color:#aab3c5}
+
+/* no dia a dia */
+.dia{background:var(--navy);color:#fff}
+.dia .rot{color:var(--ambar)}
+.dia .sub{color:#c3cad8}
+.dia-g{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:40px}
+.dia-g div{background:rgb(255 255 255 / .06);border:1px solid rgb(255 255 255 / .13);border-radius:var(--r);padding:24px}
+.dia-g i{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:var(--ambar);color:var(--ink);font:800 1.1rem Archivo;font-style:normal;margin-bottom:14px}
+.dia-g p{color:#c3cad8;margin-top:8px;font-size:.95rem}
+
+/* investimento */
+.inv-g{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:40px}
+.plano{background:var(--branco);border:1px solid var(--linha);border-radius:var(--r);padding:30px;display:flex;flex-direction:column;gap:6px}
+.plano.rec{background:var(--ink);color:#fff;border-color:var(--ink);box-shadow:0 40px 60px -40px rgb(16 26 44 / .8)}
+.plano .tg{align-self:flex-start;font:700 .68rem Inter;letter-spacing:.1em;text-transform:uppercase;border-radius:99px;padding:4px 12px;background:var(--ambar);color:var(--ink);margin-bottom:6px}
+.plano h3{font-size:1.1rem}
+.plano .v{font:800 3.2rem/1 Archivo;font-stretch:80%}
+.plano .v span{font:600 1rem Inter}
+.plano p{color:var(--mut);font-size:.96rem}
+.plano.rec p{color:#c3cad8}
+.plano ul{list-style:none;padding:0;margin-top:12px;display:grid;gap:6px;font-size:.96rem}
+.plano li{padding-left:22px;position:relative}
+.plano li:before{content:"✓";position:absolute;left:0;color:var(--ceu);font-weight:800}
+.plano.rec li:before{color:var(--ambar)}
+.inv-g.tres{grid-template-columns:repeat(3,1fr)}
+.obs{margin-top:22px;color:var(--mut);font-size:.92rem;max-width:80ch}
+
+.bloco.lista{display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,4vw,48px) clamp(24px,4vw,56px);margin-top:40px}
+.grp header{margin-bottom:16px}.grp header p{color:#aab3c5;margin-top:6px;font-size:.95rem}
+.grp .itens{grid-template-columns:1fr}
+@media(max-width:900px){.bloco.lista{grid-template-columns:1fr}}
+/* próximos */
+.pas{padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px;counter-reset:p}
+.pas li{list-style:none;background:var(--branco);border:1px solid var(--linha);border-radius:var(--r);padding:26px}
+.pas li:before{counter-increment:p;content:counter(p);display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--ceu);color:#fff;font:800 1.1rem Archivo;margin-bottom:14px}
+.pas p{color:var(--mut);margin-top:6px;font-size:.96rem}
+
+.fim{background:var(--ink);color:#fff;text-align:center}
+.fim .wrap{max-width:780px}
+.fim p{color:#c3cad8;margin:16px auto 28px;max-width:52ch}
+.fim .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+footer{background:#0B1220;color:#8f99ac;padding:26px 0;font-size:.88rem}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+.rv{opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s}
+.rv.on{opacity:1;transform:none}
+
+@media(max-width:900px){
+ .hero .wrap,.bloco,.inv-g,.inv-g.tres{grid-template-columns:1fr}
+ .dia-g{grid-template-columns:1fr 1fr}.pas{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+ .itens,.dia-g{grid-template-columns:1fr}
+ .opc{flex-direction:column;align-items:flex-start}
+ .fim .btn{width:100%}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}.btn{transition:none}}
+
+.plano .btn{margin-top:18px;width:100%}
+.plano .v small{font:600 .95rem Inter;color:var(--mut)}
+.plano.rec .v small{color:#c3cad8}
+.bloco header h3{margin-top:2px}
+.dil{margin-top:14px;border-radius:14px;padding:14px 16px;background:rgb(47 111 237 / .1);font-size:.92rem;line-height:1.45}
+.dil b{display:block;font:800 1.15rem Archivo;font-stretch:80%;margin-bottom:2px}
+.dil span{color:var(--mut)}
+.plano.rec .dil{background:rgb(255 255 255 / .1)}
+.plano.rec .dil span{color:#c3cad8}
+</style>
+</head>
+<body>
+
+<header class="topo"><div class="wrap"><b>abertodigital<i>.</i></b><a class="v" href="../">← Voltar para a página</a></div></header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <p class="rot">Proposta · página, atendimento por IA e anúncios</p>
+      <h1>Seu anúncio levando para <em>a sua página</em>, com a IA atendendo.</h1>
+      <p class="lead">O Instagram fica protegido, o chat no site conversa com quem clica, separa curioso de quem quer assinar e leva só esses para o seu Privacy. Você ainda vê de qual anúncio veio cada pessoa.</p>
+    </div>
+    <div class="preco">
+      <h3>Investimento</h3>
+      <div class="opc rec"><div><span class="sel">Para começar</span><small>Página + chat com IA</small></div><b>R$ 242,50<span>/mês</span></b></div>
+      <div class="opc"><div><span style="font-weight:700">Com gestão de anúncios</span><small>Página + chat + campanha</small></div><b>R$ 1.042,50<span>/mês</span></b></div>
+      <p>Valores em 12 parcelas, já com a implantação diluída. A verba do anúncio é sua e fica separada.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="rot">Por que uma página só sua</p>
+    <h2>Anunciar para o Instagram<br>é arriscar a sua vitrine.</h2>
+    <p class="sub" style="margin-top:16px">Conteúdo adulto e anúncio pago não combinam bem com a conta principal. Mandar o clique para uma página neutra tira esse risco do seu perfil e ainda deixa o caminho até a assinatura mais curto.</p>
+    <div class="ent-g">
+      <article class="bloco rv"><header><span class="tag">Proteção</span><h3>O Instagram fora da linha de tiro</h3><p>O anúncio aponta para a sua página, não para o perfil.</p></header><ul class="itens"><li>Página neutra, sem nudez, no padrão que a plataforma aceita</li><li>Se um anúncio for reprovado, o perfil não é afetado</li><li>Aviso de maioridade na entrada</li><li>Você não depende de uma plataforma só para ser encontrada</li></ul></article>
+      <article class="bloco s rv"><header><span class="tag">Conversão</span><h3>A IA atende na hora</h3><p>Chat dentro da página, 24 horas, no seu jeito de falar.</p></header><ul class="itens"><li>Responde dúvidas de acesso, pagamento discreto e cancelamento</li><li>Separa curioso de quem quer assinar</li><li>Manda o link do Privacy só para quem tem interesse real</li><li>Se apresenta como a sua assistente, sem se passar por você</li><li>Passa para você os pedidos especiais</li></ul></article>
+      <article class="bloco p rv"><header><span class="tag">Controle</span><h3>Você vê o que dá retorno</h3><p>Relatório simples, sem planilha.</p></header><ul class="itens"><li>Cliques no anúncio, conversas no chat e envios ao Privacy</li><li>Origem de cada pessoa (qual anúncio, qual criativo)</li><li>Base de contatos que fica com você</li><li>Pronto para, no futuro, você ter a sua própria área de clientes</li></ul></article>
+    </div>
+  </div>
+</section>
+
+<section class="dia">
+  <div class="wrap">
+    <p class="rot">No dia a dia</p>
+    <h2>Do clique à assinatura.</h2>
+    <p class="sub" style="margin-top:16px">Como uma pessoa nova percorre o caminho.</p>
+    <div class="dia-g">
+      <div class="rv"><i>1</i><h3>Vê o anúncio</h3><p>Um criativo neutro no Instagram, pensado para ser aprovado.</p></div>
+      <div class="rv"><i>2</i><h3>Chega na página</h3><p>Visual elegante, aviso de 18+ e um convite para conversar.</p></div>
+      <div class="rv"><i>3</i><h3>Conversa com a IA</h3><p>Tira as dúvidas na hora e mostra se quer mesmo assinar.</p></div>
+      <div class="rv"><i>4</i><h3>Entra no Privacy</h3><p>Só quem decidiu recebe o link. Você acompanha tudo no relatório.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="rot">Investimento</p>
+    <h2>Escolha como começar.</h2>
+    <div class="inv-g">
+      <div class="plano rec rv">
+        <span class="tg">Para começar</span>
+        <h3>Página + chat com IA</h3>
+        <div class="v">R$ 242,50 <small>/mês em 12x</small></div>
+        <p>Ou R$ 1.650 de implantação e R$ 150/mês. Pronto em 15 dias úteis.</p>
+        <ul><li>Página no seu endereço, no padrão acima</li><li>Chat com IA treinado no seu jeito de falar</li><li>Medição de origem (utm) por anúncio</li><li>Painel com conversas e relatório simples</li><li>Domínio e hospedagem no 1º ano</li></ul>
+        <a class="btn" data-plano="Página + chat com IA" href="#">Quero esta opção</a>
+      </div>
+      <div class="plano rv">
+        <h3>Com gestão de anúncios</h3>
+        <div class="v">R$ 1.042,50 <small>/mês</small></div>
+        <p>R$ 242,50 (página + chat) + R$ 800 de gestão.</p>
+        <ul><li>Tudo da opção anterior</li><li>Criativos neutros e configuração da campanha</li><li>Acompanhamento e ajustes toda semana</li><li>Verba mínima de R$ 1.500/mês, paga por você direto ao Meta</li></ul>
+        <a class="btn" data-plano="Com gestão de anúncios" href="#">Quero esta opção</a>
+      </div>
+    </div>
+    <p class="obs">Teste de 30 dias, sem fidelidade. A gestão de anúncios é de esforço: o Meta restringe conteúdo adulto e pode reprovar ou limitar campanhas, então não dá para garantir resultado. As parcelas só começam depois da implantação concluída. Condições ficam em contrato.</p>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <p class="rot">Próximos passos</p>
+    <h2>Em três passos<br>você está no ar.</h2>
+    <ol class="pas">
+      <li class="rv"><h3>Conversa rápida</h3><p>Você escolhe a opção e a gente combina o tom da IA e o que ela pode e não pode responder.</p></li>
+      <li class="rv"><h3>Material e contrato</h3><p>Você envia suas fotos aprovadas e o link do Privacy. Assinatura do contrato.</p></li>
+      <li class="rv"><h3>No ar e teste</h3><p>Página e chat no ar, anúncio de teste com verba pequena e relatório depois de 30 dias.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="fim">
+  <div class="wrap">
+    <h2>Vamos colocar <em>a sua página</em> no ar?</h2>
+    <p>Fale com a abertodigital e escolha como começar.</p>
+    <div class="cta">
+      <a class="btn" id="zap" href="https://wa.me/5511991233627">Falar com a abertodigital</a>
+      <a class="btn ghost" href="../">Rever a página</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 abertodigital · Arujá, SP</span><span>Proposta · Nicole</span></div></footer>
+
+<script>
+(function(){
+  var NOME="Nicole", NUM='5511991233627';
+  function wa(t){return 'https://wa.me/'+NUM+'?text='+encodeURIComponent(t)}
+  var z=document.getElementById('zap');
+  z.href=wa('Olá! Vi a proposta de página e atendimento por IA de '+NOME+' e quero conversar.');
+  z.target='_blank';z.rel='noopener';
+  [].forEach.call(document.querySelectorAll('[data-plano]'),function(a){
+    a.href=wa('Olá! Vi a proposta de '+NOME+' e quero a opção: '+a.getAttribute('data-plano')+'.');
+    a.target='_blank';a.rel='noopener';
+  });
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.05});
+    [].forEach.call(document.querySelectorAll('.rv'),function(el){io.observe(el)});
+  }else{[].forEach.call(document.querySelectorAll('.rv'),function(el){el.classList.add('on')})}
+})();
+</script>
+</body>
+</html>
