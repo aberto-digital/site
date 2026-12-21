@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Nicole · Conteúdo exclusivo</title>
-<meta name="description" content="Converse com a assistente da Nicole e descubra como acessar o conteúdo exclusivo dela. Somente maiores de 18 anos.">
+<meta name="description" content="Converse com a equipe da Nicole e descubra como acessar o conteúdo exclusivo dela. Somente maiores de 18 anos.">
 <meta name="theme-color" content="#120A0E">
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -69,6 +69,15 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .fim p{color:#EBD3D6;margin-top:18px;max-width:44ch}.fim .cta{flex-direction:column;align-items:stretch}
 footer{padding:26px 0;color:var(--mut);font-size:.86rem}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.priv{display:inline-flex;align-items:center;gap:8px;font:700 1.15rem Inter;letter-spacing:-.02em;color:var(--ink)}.priv svg{width:22px;height:22px}
+.plan{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:36px}
+.plan>div{border:1px solid var(--linha);border-radius:var(--r);padding:26px;background:var(--bg2);display:flex;flex-direction:column;gap:6px}
+.plan .rec{border-color:var(--rose);background:linear-gradient(160deg,#2A141C,var(--bg2))}
+.plan h3{font-size:1.15rem}.plan .v{font:500 2.6rem/1 var(--serif)}.plan .v small{font:500 .95rem Inter;color:var(--mut)}.plan p{color:var(--mut);font-size:.94rem}
+.plan .ex{margin-top:auto;font-size:.76rem;color:var(--mut);opacity:.8}.plan .tg{align-self:flex-start;font:700 .66rem Inter;letter-spacing:.1em;text-transform:uppercase;background:var(--rose);color:#2A1117;border-radius:99px;padding:3px 10px}
+.acesso{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:28px;padding:20px 24px;border:1px solid var(--linha);border-radius:var(--r)}
+.acesso p{color:var(--mut);flex:1;min-width:200px}
+@media(max-width:900px){.plan{grid-template-columns:1fr}}
 /* chat */
 .bolha{position:fixed;right:18px;bottom:18px;z-index:80;display:flex;align-items:center;gap:10px;min-height:56px;padding:0 22px;border-radius:99px;background:var(--rose);color:#2A1117;font:600 .98rem Inter;border:0;cursor:pointer;box-shadow:0 12px 40px rgb(0 0 0 / .5)}
 .bolha i{width:9px;height:9px;border-radius:50%;background:#2E9F5B;box-shadow:0 0 0 3px rgb(46 159 91 / .3)}
@@ -120,10 +129,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </style>
 </head>
 <body>
-<div class="demo">Demonstração · fotos ilustrativas de banco de imagens, substituídas pelas suas na versão final</div>
+<div class="demo">Demonstração · fotos de banco de imagens, valores e link do Privacy de exemplo, substituídos pelos reais na versão final</div>
 <header class="nav"><div class="wrap">
   <a class="brand" href="#topo">Nicole</a>
-  <nav><a href="#conteudo">O que você encontra</a><a href="#como">Como funciona</a><a href="#duvidas">Dúvidas</a></nav>
+  <nav><a href="#conteudo">O que você encontra</a><a href="#assinatura">Assinatura</a><a href="#como">Como funciona</a><a href="#duvidas">Dúvidas</a></nav>
   <button class="btn" type="button" data-chat>Conversar agora</button>
 </div></header>
 
@@ -132,7 +141,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <div class="tx">
     <p class="rot ent">Conteúdo exclusivo · +18</p>
     <h1 class="ent d1">O meu lado <em>mais privado</em>, só para quem quer ver.</h1>
-    <p class="sub ent d1">Converse com a minha assistente, tire as dúvidas e descubra como acessar o que eu não posto em lugar nenhum.</p>
+    <p class="sub ent d1">Converse com a minha equipe, tire as dúvidas e descubra como acessar o que eu não posto em lugar nenhum.</p>
     <div class="cta ent d2"><button class="btn" type="button" data-chat>Conversar agora</button><a class="btn ghost" href="#como">Como funciona</a></div>
     <p class="sel18 ent d3"><b>18+</b> Somente para maiores de idade. Pagamento discreto.</p>
   </div>
@@ -163,19 +172,31 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <p class="nota">Aqui só há imagens sugestivas. Todo o conteúdo adulto fica no Privacy.</p>
 </div></section>
 
+<section id="assinatura"><div class="wrap">
+  <p class="rot">Assinatura</p>
+  <h2>Escolha como <em>entrar</em></h2>
+  <p style="color:var(--mut);margin-top:14px;max-width:52ch">A assinatura é feita no meu perfil, dentro do Privacy. Quanto mais longo o plano, menor o valor por mês.</p>
+  <div class="plan">
+    <div><h3>Mensal</h3><div class="v">R$ 29,90 <small>/mês</small></div><p>Para conhecer o conteúdo.</p><span class="ex">Valor de exemplo</span></div>
+    <div class="rec"><span class="tg">Mais escolhido</span><h3>Trimestral</h3><div class="v">R$ 74,90 <small>/3 meses</small></div><p>Cerca de R$ 25 por mês.</p><span class="ex">Valor de exemplo</span></div>
+    <div><h3>Semestral</h3><div class="v">R$ 129,90 <small>/6 meses</small></div><p>Cerca de R$ 21,65 por mês.</p><span class="ex">Valor de exemplo</span></div>
+  </div>
+  <div class="acesso"><span class="priv"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="3" fill="#E7A98F"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="#E7A98F" stroke-width="2.4" stroke-linecap="round"/></svg>Privacy</span><p>Pagamento e acesso dentro do Privacy, com fatura discreta.</p><a class="btn" id="privBtn" href="#" target="_blank" rel="noopener">Acessar meu perfil no Privacy</a></div>
+</div></section>
+
 <section class="como" id="como"><div class="wrap">
   <h2>Como funciona</h2>
   <ol class="passos">
-    <li><h3>Converse</h3><p>Fale com a minha assistente aqui na página, a qualquer hora. Ela responde na hora.</p></li>
+    <li><h3>Converse</h3><p>Fale com a minha equipe aqui na página, a qualquer hora. A resposta vem na hora.</p></li>
     <li><h3>Tire as dúvidas</h3><p>Valor, forma de pagamento, discrição e cancelamento, tudo explicado sem enrolação.</p></li>
-    <li><h3>Entre no Privacy</h3><p>Se fizer sentido, ela te manda o link e você assina em poucos minutos.</p></li>
+    <li><h3>Entre no Privacy</h3><p>Se fizer sentido, a equipe te manda o link e você assina em poucos minutos.</p></li>
   </ol>
 </div></section>
 
 <section id="duvidas"><div class="wrap">
   <h2>Dúvidas rápidas</h2>
   <div class="faq">
-    <details><summary>Quem responde no chat?</summary><p>A assistente virtual da Nicole, uma inteligência artificial. Ela tira dúvidas e orienta. Pedidos especiais são passados para a própria Nicole.</p></details>
+    <details><summary>Quem responde no chat?</summary><p>A equipe da Nicole. Tira dúvidas e orienta, e os pedidos especiais são passados para a própria Nicole.</p></details>
     <details><summary>O pagamento é discreto?</summary><p>Sim. O pagamento é feito dentro do Privacy e as informações aparecem de forma reservada. Confira os detalhes no chat.</p></details>
     <details><summary>Posso cancelar quando quiser?</summary><p>Sim. A assinatura pode ser cancelada pelo próprio Privacy, sem precisar falar com ninguém.</p></details>
     <details><summary>Preciso ter 18 anos?</summary><p>Sim. O conteúdo é exclusivo para maiores de 18 anos. Quem não tem a idade mínima não deve continuar.</p></details>
@@ -183,7 +204,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </div></section>
 
 <section class="fim"><div class="wrap">
-  <div><h2>Pronto para <em>entrar</em>?</h2><p>Converse com a minha assistente e receba o link do meu Privacy.</p></div>
+  <div><h2>Pronto para <em>entrar</em>?</h2><p>Converse com a minha equipe e receba o link do meu Privacy.</p></div>
   <div class="cta"><button class="btn" type="button" data-chat style="background:var(--ink);border-color:var(--ink)">Conversar agora</button></div>
 </div></section>
 </main>
@@ -192,17 +213,17 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <aside class="pband" aria-label="Proposta de implementação"><div class="pw"><div class="pt"><div>
   <p class="rot">PROPOSTA DA ABERTODIGITAL</p>
   <h2>Quer ver como esta página entra no ar?</h2>
-  <p>Veja a proposta com a página, o atendimento por IA e a gestão dos anúncios.</p>
+  <p>Veja a proposta com a página, o atendimento no chat e a gestão dos anúncios.</p>
 </div><a class="pbtn" href="proposta/">Ver proposta →</a></div>
 <div class="pf"><a class="assina" href="https://abertodigital.com/?utm_source=nicole&amp;utm_medium=rodape" target="_blank" rel="noopener"><span>Feito com carinho por</span><img src="img/abertodigital.svg" width="137" height="24" alt="abertodigital"></a></div></div></aside>
 
 <button class="bolha" id="bolha" type="button" data-chat><i></i>Conversar agora</button>
-<section class="chat" id="chat" role="dialog" aria-label="Chat com a assistente da Nicole" hidden>
-  <div class="cab"><div class="av">N</div><div><b>Assistente da Nicole</b><small>● online agora</small></div><button type="button" id="fecha" aria-label="Fechar chat">&times;</button></div>
+<section class="chat" id="chat" role="dialog" aria-label="Chat com a equipe da Nicole" hidden>
+  <div class="cab"><div class="av">N</div><div><b>Equipe da Nicole</b><small>● online agora</small></div><button type="button" id="fecha" aria-label="Fechar chat">&times;</button></div>
   <div class="fio" id="fio" aria-live="polite"></div>
   <div class="op" id="op"></div>
   <form id="f"><input id="in" autocomplete="off" maxlength="300" placeholder="Escreva uma mensagem" aria-label="Mensagem"><button aria-label="Enviar">➤</button></form>
-  <p class="rod">Prévia de demonstração · na versão final a IA responde a qualquer pergunta</p>
+  <p class="rod">Prévia de demonstração · as respostas livres chegam na versão final</p>
 </section>
 
 <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gt" hidden><div class="c">
@@ -214,7 +235,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <button class="pop-x" type="button" aria-label="Fechar" data-pc>&times;</button>
   <p class="rot">PROPOSTA DA ABERTODIGITAL</p>
   <h2 id="pop-t">Quer ver como esta página entra no ar?</h2>
-  <p class="t">Veja a proposta com a página, o atendimento por IA e a gestão dos anúncios.</p>
+  <p class="t">Veja a proposta com a página, o atendimento no chat e a gestão dos anúncios.</p>
   <a class="pbtn" href="proposta/">Ver proposta →</a>
   <button class="pop-n" type="button" data-pc>Agora não</button>
 </div></div>
@@ -222,23 +243,23 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <script>
 (function(){
   // Link do Privacy da Nicole: a confirmar. Enquanto vazio, o botão do chat leva à página inicial do Privacy.
-  var PRIVACY='https://privacy.com.br/';
+  var PRIVACY='https://privacy.com.br/';var pb=document.getElementById('privBtn');if(pb)pb.href=PRIVACY;
   var gate=document.getElementById('gate'),chat=document.getElementById('chat'),bolha=document.getElementById('bolha'),fio=document.getElementById('fio'),op=document.getElementById('op'),inp=document.getElementById('in'),pop=document.getElementById('pop');
   var ok=false;try{ok=sessionStorage.getItem('n18')==='1'}catch(e){}
   if(!ok){gate.hidden=false;document.body.style.overflow='hidden';document.getElementById('sim').focus()}
   document.getElementById('sim').onclick=function(){gate.hidden=true;document.body.style.overflow='';try{sessionStorage.setItem('n18','1')}catch(e){}};
   function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
   var R={
-    preco:'O valor da assinatura aparece direto no perfil da Nicole no Privacy, antes de você pagar. Nada é cobrado sem você confirmar.',
+    preco:'Tem planos mensal, trimestral e semestral, com desconto nos mais longos. Veja os valores na seção Assinatura, aqui na página. Nada é cobrado sem você confirmar no Privacy.',
     pagar:'O pagamento é feito dentro do Privacy, com os meios que ele oferece. Na fatura aparece um nome reservado, sem citar o conteúdo.',
     discreto:'Sim, a ideia é ser discreto: a conversa aqui não pede dados seus e o pagamento acontece no Privacy, de forma reservada.',
     cancelar:'Você cancela quando quiser, pelo próprio Privacy, sem precisar falar com ninguém.',
     conteudo:'É conteúdo exclusivo, que a Nicole não posta no Instagram, com novidades frequentes. Para quem assina ainda há contato mais próximo. Pedidos especiais ela combina direto com você.',
     assinar:'Ótimo! Aqui está o link do perfil da Nicole no Privacy. Lá você vê o valor e escolhe como pagar.',
-    livre:'Boa pergunta! Nesta prévia eu respondo só às opções abaixo. Na versão final, a IA responde a qualquer dúvida e, se for um pedido especial, chama a Nicole.'
+    livre:'Boa pergunta! Nesta prévia respondo só às opções abaixo. Na versão final respondo qualquer dúvida e, se for um pedido especial, chamo a Nicole.'
   };
   var OPS=[['Quanto custa?','preco'],['Como pago?','pagar'],['É discreto?','discreto'],['Posso cancelar?','cancelar'],['O que tem lá?','conteudo'],['Quero assinar','assinar']];
-  function msg(t,de,link){var d=document.createElement('div');d.className='m '+de;d.innerHTML=esc(t)+(link?'<a class="go" href="'+PRIVACY+'" target="_blank" rel="noopener">Ir para o Privacy da Nicole</a>':'');fio.appendChild(d);fio.scrollTop=fio.scrollHeight}
+  function msg(t,de,link){var d=document.createElement('div');d.className='m '+de;d.innerHTML=esc(t)+(link?'<a class="go" href="'+PRIVACY+'" target="_blank" rel="noopener">Ir para o perfil no Privacy</a>':'');fio.appendChild(d);fio.scrollTop=fio.scrollHeight}
   function ia(k){var t=document.createElement('div');t.className='m ia';t.textContent='digitando…';fio.appendChild(t);fio.scrollTop=fio.scrollHeight;setTimeout(function(){t.remove();msg(R[k],'ia',k==='assinar')},650)}
   op.innerHTML=OPS.map(function(o){return '<button type="button" data-k="'+o[1]+'">'+o[0]+'</button>'}).join('');
   [].forEach.call(op.querySelectorAll('button'),function(b){b.onclick=function(){msg(b.textContent,'cli');ia(b.getAttribute('data-k'))}});
@@ -247,7 +268,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   function ajusta(){if(!window.visualViewport||chat.hidden)return;if(window.innerWidth>760){chat.style.height='';chat.style.top='';return}var v=window.visualViewport;chat.style.top=v.offsetTop+'px';chat.style.height=v.height+'px';chat.style.bottom='auto'}
   if(window.visualViewport){window.visualViewport.addEventListener('resize',ajusta);window.visualViewport.addEventListener('scroll',ajusta)}
   var first=true;
-  function abre(){chat.hidden=false;bolha.hidden=true;ajusta();if(window.innerWidth<=760)document.body.style.overflow='hidden';if(first){first=false;msg('Oi! Sou a assistente virtual da Nicole. Posso tirar suas dúvidas sobre o conteúdo dela e te passar o link do Privacy. Pelo que você quer começar?','ia')}inp.focus()}
+  function abre(){chat.hidden=false;bolha.hidden=true;ajusta();if(window.innerWidth<=760)document.body.style.overflow='hidden';if(first){first=false;msg('Oi! Aqui é a equipe da Nicole. Posso tirar suas dúvidas sobre o conteúdo dela e te passar o link do Privacy. Pelo que você quer começar?','ia')}inp.focus()}
   [].forEach.call(document.querySelectorAll('[data-chat]'),function(b){b.addEventListener('click',abre)});
   document.getElementById('fecha').onclick=function(){chat.hidden=true;bolha.hidden=false;document.body.style.overflow=''};
   var seen=false,shown=false;try{seen=sessionStorage.getItem('pbanner')==='1'}catch(e){}
