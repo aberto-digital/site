@@ -82,6 +82,14 @@ ul.v li::before{content:'';position:absolute;left:2px;top:3px;width:12px;height:
 .inp{display:flex;gap:10px;padding:10px 14px calc(14px + env(safe-area-inset-bottom));background:var(--navy);border-top:1px solid rgba(255,255,255,.08)}
 .inp input{flex:1;min-width:0;height:44px;border-radius:22px;background:rgba(255,255,255,.08);border:0;padding:0 16px;font:inherit;font-size:16px;color:#fff;outline:0}
 .inp button{width:44px;height:44px;border-radius:50%;background:var(--am);border:0;display:flex;align-items:center;justify-content:center}.inp svg{width:20px;height:20px;stroke:var(--navy);stroke-width:2.2}
+.ini{display:none;gap:8px;padding:0 18px 8px;flex-wrap:wrap}.ini.on{display:flex}.ini input{flex:1;min-width:140px;height:42px;border-radius:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);padding:0 12px;font:inherit;font-size:16px;color:#fff;outline:0}.ini small{flex-basis:100%;font-size:11px;color:#6f83a8}
+.m.pend{opacity:.6}.dig{display:flex;gap:4px;padding:14px}.dig i{width:7px;height:7px;border-radius:50%;background:#8fa2c4;animation:dg 1s infinite}.dig i:nth-child(2){animation-delay:.15s}.dig i:nth-child(3){animation-delay:.3s}@keyframes dg{50%{opacity:.25}}
+.er{font-size:12.5px;color:#ff9b7a;margin-top:10px}
+.ring{width:84px;height:84px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}.ring span{width:66px;height:66px;border-radius:50%;background:#243a5e;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:22px;font-weight:800}.ring small{font-size:10px;color:var(--mut);font-weight:600}
+.sc2{display:flex;align-items:center;gap:16px;margin:14px 0}
+.ar{display:flex;align-items:center;gap:10px;font-size:12.5px;margin-top:8px}.ar b{width:76px;font-weight:600}.ar .t{flex:1;height:6px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden}.ar .t i{display:block;height:100%}.ar em{width:26px;text-align:right;font-style:normal;color:var(--sub)}
+.ck{display:flex;gap:10px;align-items:flex-start;font-size:12px;color:var(--sub);line-height:1.4;margin-top:14px}.ck input{width:20px;height:20px;margin-top:1px;accent-color:var(--am);flex:none}
+.hp{position:absolute;left:-9999px;opacity:0}
 @media(prefers-reduced-motion:reduce){.sh,.sc,.b{transition:none}}
 </style>
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-KT6WZ6W4');</script>
@@ -113,7 +121,7 @@ ul.v li::before{content:'';position:absolute;left:2px;top:3px;width:12px;height:
 <div class="sh" id="sh" role="dialog" aria-modal="true"></div>
 <div class="chat" id="chat" role="dialog" aria-modal="true" aria-label="Chat com assistente virtual">
 <div class="ch"><img src="img/logo.png" alt=""><div><b>abertodigital</b><small>Assistente virtual · online</small></div><button type="button" data-close aria-label="Fechar">×</button></div>
-<div class="ms" id="ms"></div><div class="chips" id="chips"></div>
+<div class="ms" id="ms"></div><div class="ini" id="ini"><input id="cn" placeholder="Seu nome" autocomplete="name" maxlength="80"><input id="cz" type="tel" placeholder="WhatsApp" autocomplete="tel" maxlength="20"><small>Assim a gente consegue te responder se você sair da página.</small></div><div class="chips" id="chips"></div>
 <form class="inp" id="cf"><input id="ci" placeholder="Escreva sua mensagem..." autocomplete="off" aria-label="Mensagem"><button type="submit" aria-label="Enviar"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
 </div>
 <script>
@@ -140,57 +148,83 @@ manutencao:{t:'Manutenção e serviços',img:'manutencao',d:'Mais pedidos de or�
 industrias:{t:'Indústrias e empresas',img:'industrias',d:'Mais contatos qualificados e processos sob controle.',v:['Captação de leads e CRM organizado','Anúncios inteligentes com gestão profissional','Pré-atendimento que alivia a equipe'],u:'/industrias-empresas/'}};
 function nicho(k){var n=N[k];track('nicho',{nicho:k});open('<div class="ph" style="background-image:url(img/'+n.img+'.jpg)"></div><div class="tt">'+n.t+'</div><p class="d">'+n.d+'</p><ul class="v">'+n.v.map(function(x){return'<li>'+x+'</li>'}).join('')+'</ul><button class="cta" data-nchat="'+k+'">'+WAI+'Falar com a gente sobre isso</button><a class="lk" href="'+n.u+'">Ver página completa do segmento →</a>');
  sh.querySelector('[data-nchat]').onclick=function(){openChat(n.t)}}
-function faq(){var Q=[['Preciso ter site para começar?','Não. A gente cria uma página simples, com botão de WhatsApp e atendimento automático, e você só aprova.'],['Quanto tempo leva para ficar pronto?','Combinamos o prazo antes de começar. Páginas simples costumam ser rápidas.'],['Como funciona a IA no atendimento?','Um assistente virtual responde na hora, tira dúvidas, mostra seus serviços e agenda. Quando o cliente quer fechar, chama você.'],['Quanto custa?','Depende do que faz sentido para o seu negócio. A auditoria grátis mostra isso, e o preço a gente passa na conversa.'],['Posso cancelar quando quiser?','Conversamos as condições antes de começar, sem letra miúda.'],['Como funciona a auditoria grátis?','Olhamos seu Google, site e WhatsApp e mandamos um PDF de 1 página com o que está fazendo você perder clientes. Sem compromisso.']];
+function faq(){var Q=[['O que é a abertodigital?','A abertodigital é uma empresa de Arujá, SP, que ajuda pequenos negócios a transformar buscas em clientes: Perfil no Google guiado por dados, site de 1 página feito para converter e atendimento 24h com IA no WhatsApp, Instagram e site, tudo no AbertoCore.'],['A IA responde sozinha mesmo?','Sim, a partir do pacote Completo. Ela responde com as informações do seu negócio, qualifica, agenda e passa para uma pessoa quando o cliente pede ou quando precisa. No Start a IA trabalha para a sua equipe, sem atender os clientes.'],['Preciso trocar de número de WhatsApp?','Não. Usamos a API oficial do WhatsApp. O número continua o seu.'],['Em quanto tempo fica pronto?','Start em até 7 dias úteis, Completo em 15 e Personalizado em 30, depois do briefing e dos acessos.'],['Tem fidelidade?','Você escolhe: mensal sem fidelidade, ou 6 e 12 meses com desconto na mensalidade. No plano de 12 meses você pode diluir a implantação nas mensalidades, sem pagar nada à vista.'],['Quanto custa?','Os valores dos pacotes Start, Completo e Personalizado estão na página de pacotes, sem pegadinha. A proposta final chega por escrito antes de qualquer pagamento, e a auditoria gratuita não tem compromisso. <a href="/#pacotes" style="color:#ffae1f">Ver pacotes</a>'],['Os dados e as contas ficam com quem?','Com você. Domínio, perfil no Google, contas e conteúdos ficam no nome da sua empresa.'],['Funciona no celular?','Sim. O AbertoCore abre no celular e no computador, com os mesmos dados nos dois.'],['Vocês atendem fora de Arujá?','Sim. Atendemos presencialmente em Arujá e região e de forma remota para o Brasil e os EUA.']];
  open('<div class="tt">Perguntas frequentes</div><div style="height:8px"></div>'+Q.map(function(q,i){return'<div class="q'+(i?'':' on')+'"><button type="button" aria-expanded="'+(i?'false':'true')+'"><span>'+q[0]+'</span><b>'+(i?'+':'–')+'</b></button><p>'+q[1]+'</p></div>'}).join('')+'<div style="height:12px"></div><button class="cta" id="fc">'+WAI+'Não achou? Fale com a gente</button>');
  sh.querySelectorAll('.q>button').forEach(function(b){b.onclick=function(){var q=b.parentNode,on=!q.classList.contains('on');q.classList.toggle('on',on);b.setAttribute('aria-expanded',on);b.lastChild.textContent=on?'–':'+'}});
  document.getElementById('fc').onclick=function(){openChat()}}
 function sobre(){open('<div class="row"><div class="foto" style="background-image:url(img/julio.jpg)"></div><div><div class="nm">Julio Romanelli</div><small>Fundador da abertodigital<br>Arujá, SP</small></div></div><p class="tx">A abertodigital coloca o seu negócio para <b>atender, agendar e vender sozinho, 24 horas</b>, com IA no WhatsApp e no Instagram, site e agenda online.</p><p class="tx">Quem está por trás: fiz carreira em vendas até <b>gerenciar o maior evento de negócios da América Latina</b>. Depois abri meu próprio <b>ateliê de tatuagem</b> e levei o negócio para os EUA, construindo clientela do zero. Hoje uso da minha experiência para te ajudar a crescer.</p><div class="mk"><div><b>Parceiro, não só software</b>Todo mês, 1 reunião de consultoria e estratégia.</div><div><b>Plano, metas e números</b>Com o método de grande empresa.</div></div><button class="cta" id="sc2">'+WAI+'Falar com a gente</button>',1);
  document.getElementById('sc2').onclick=function(){openChat()}}
-/* auditoria */
-var AQ=[['Seu negócio tem perfil no Google (aparece no Maps)?',['Sim, completo, com fotos e avaliações','Tenho, mas está incompleto','Não tenho ou não sei'],'Perfil do Google incompleto ou inexistente: é por onde o cliente te procura.'],
-['Quando alguém procura o seu serviço no Google, o seu negócio aparece?',['Sim, aparece bem','Aparece, mas é difícil achar','Não aparece ou não sei'],'Seu negócio é difícil de achar quando o cliente procura.'],
-['Você tem site ou página com botão de WhatsApp?',['Sim, funciona bem no celular','Tenho, mas é fraco ou antigo','Só tenho Instagram'],'Sem página própria, todo o seu cliente depende só do Instagram.'],
-['Quem responde o cliente fora do horário comercial?',['Um atendimento automático','Eu, quando dá','Ninguém, ele espera'],'Cliente que manda mensagem fora do horário fica sem resposta e vai para o concorrente.'],
-['O cliente consegue agendar ou pedir sozinho, a qualquer hora?',['Sim, tudo online','Só por conversa, com troca de mensagens','Não'],'Agendar por conversa gasta seu tempo e perde quem não quer esperar.'],
-['Depois do atendimento, você lembra o cliente e pede avaliação?',['Sim, de forma automática','Às vezes, manualmente','Não faço'],'Sem lembrete e pedido de avaliação, o cliente não volta nem te indica.']];
-var A=[];
+/* API do AbertoCore (mesma do site) */
+var API=/^(127\.0\.0\.1|localhost)$/.test(location.hostname)?'http://127.0.0.1:8099':'https://api.abertodigital.com',CHAVE='abertodigital';
+function req(m,p,b){return fetch(API+p,{method:m,headers:b?{'Content-Type':'application/json'}:{},body:b?JSON.stringify(b):undefined}).then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok){var e=new Error(j.message||'erro');e.status=r.status;throw e}return j})})}
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function fonte(){var q=new URLSearchParams(location.search).get('utm_source')||'';q=q.toLowerCase().replace(/[^a-z0-9_-]/g,'').slice(0,20);return q?'pocket-'+q:'pocket'}
+/* auditoria: mesmas 12 perguntas e nota da página /auditoria */
+var AREAS={google:'Google',site:'Site',whatsapp:'WhatsApp',instagram:'Instagram'};
+var COR=function(n){return n>=75?'#35d07f':n>=50?'#ffae1f':'#ff7a45'};
+var PERG=[
+{a:'google',q:'Quando alguém busca o seu ramo e a sua cidade no Google, o seu negócio aparece no mapa?',d:'Apareça no Google Maps',t:'Um Perfil de Empresa no Google bem configurado coloca você na busca de quem está perto e pronto para comprar.'},
+{a:'google',q:'O seu perfil no Google tem fotos recentes, horário certo e telefone que atende?',d:'Deixe o perfil do Google completo',t:'Perfil com fotos e horário certos passa confiança e recebe mais ligações e rotas.'},
+{a:'google',q:'Você tem avaliações no Google e responde a elas?',d:'Peça e responda avaliações',t:'Avaliações respondidas pesam na escolha do cliente e na posição do seu negócio no mapa.'},
+{a:'site',q:'Você tem um site com o nome do seu negócio (não só Linktree ou página de outra plataforma)?',d:'Tenha um site próprio',t:'Um site com o seu nome é a vitrine que é sua: o cliente acha, entende o que você faz e chama.'},
+{a:'site',q:'O site abre rápido e fica bom no celular?',d:'Site rápido e feito para celular',t:'A maioria das visitas vem do celular. Se demora ou fica torto, o cliente volta para a busca.'},
+{a:'site',q:'Dá para pedir orçamento, agendar ou comprar direto pelo site?',d:'Coloque um próximo passo no site',t:'Botão de WhatsApp, agenda online ou pedido direto transformam visita em cliente.'},
+{a:'whatsapp',q:'Você usa WhatsApp Business, com mensagem de boas-vindas e catálogo?',d:'Organize o WhatsApp Business',t:'Boas-vindas, catálogo e respostas rápidas economizam tempo e passam profissionalismo.'},
+{a:'whatsapp',q:'Quem te chama fora do horário recebe resposta na hora?',d:'Responda mesmo fora do horário',t:'Cliente que espera vai para o concorrente. Um atendimento automático segura o interesse até você responder.'},
+{a:'whatsapp',q:'Você guarda os contatos de quem já comprou para chamar de novo?',d:'Chame de volta quem já comprou',t:'Uma lista de clientes organizada vira promoção, lembrete e venda de novo, sem pagar anúncio.'},
+{a:'instagram',q:'A bio do Instagram diz o que você faz, a cidade e tem um link que leva direto ao contato?',d:'Ajuste a bio do Instagram',t:'Bio clara e link direto para o WhatsApp ou agenda encurtam o caminho até a venda.'},
+{a:'instagram',q:'Você posta pelo menos uma vez por semana?',d:'Poste com frequência',t:'Constância mostra que o negócio está ativo e mantém você na lembrança do cliente.'},
+{a:'instagram',q:'Você responde as mensagens e comentários no mesmo dia?',d:'Responda rápido no Instagram',t:'Resposta rápida converte. Dá para automatizar a primeira resposta e não perder ninguém.'}];
+var A=[],D={},RES=null;
 function aud(mode){
- var seg='<div class="seg"><button type="button" data-m="form" class="'+(mode==='form'?'on':'')+'"><b>Receber a minha</b>A gente faz e te manda o PDF</button><button type="button" data-m="quick" class="'+(mode==='form'?'':'on')+'"><b>Fazer agora</b>6 perguntas, 2 minutos</button></div>';
- var body='';if(mode==='form')body='<div class="fld"><label for="f1">Seu nome</label><input id="f1" autocomplete="name"></div><div class="fld"><label for="f2">Nome do negócio</label><input id="f2"></div><div class="fld"><label for="f3">Instagram ou site</label><input id="f3" autocapitalize="none"></div><div class="fld"><label for="f4">WhatsApp</label><input id="f4" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 9____-____"></div><div style="height:16px"></div><button class="cta" id="fs">Pedir minha auditoria</button><div class="lk" style="font-weight:400">Sem compromisso. Abre o WhatsApp com o seu pedido pronto.</div>';
- else{A=[];body='<div id="qb"></div>'}
- open('<div class="tt">Auditoria grátis</div>'+seg+body);
+ var seg='<div class="seg"><button type="button" data-m="form" class="'+(mode==='form'?'on':'')+'"><b>Receber a minha</b>A gente faz e te manda o PDF</button><button type="button" data-m="quick" class="'+(mode==='form'?'':'on')+'"><b>Fazer agora</b>12 perguntas, 2 minutos</button></div>';
+ open('<div class="tt">Auditoria grátis</div>'+seg+'<div id="qb"></div>');
  sh.querySelectorAll('[data-m]').forEach(function(b){b.onclick=function(){aud(b.dataset.m)}});
- if(mode==='form')document.getElementById('fs').onclick=function(){var v=function(i){return document.getElementById(i).value.trim()};if(!v('f2')||!v('f4')){(v('f2')?document.getElementById('f4'):document.getElementById('f2')).focus();return}track('auditoria_form');window.open(wa('Olá! Vim pelo Pocket site e quero a auditoria grátis.\nNome: '+v('f1')+'\nNegócio: '+v('f2')+'\nInstagram/site: '+v('f3')+'\nWhatsApp: '+v('f4')),'_blank')};
- else quick(0)}
-function quick(i){var qb=document.getElementById('qb');if(i>=AQ.length)return res();var q=AQ[i];
- qb.innerHTML='<div class="prog"><i style="width:'+(i/AQ.length*100)+'%"></i></div><div class="step">PERGUNTA '+(i+1)+' DE '+AQ.length+'</div><div class="qq">'+q[0]+'</div>'+q[1].map(function(o,k){return'<button class="opt" data-k="'+k+'">'+o+'</button>'}).join('')+(i?'<button class="lk" id="bk" type="button">‹ Voltar</button>':'');
- qb.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){A[i]=2-(+b.dataset.k);quick(i+1)}});
+ if(mode==='form')dados('feita'); else{A=[];quick(0)}}
+function quick(i){var qb=document.getElementById('qb');if(i>=PERG.length)return dados('teste');var q=PERG[i];
+ qb.innerHTML='<div class="prog"><i style="width:'+(i/PERG.length*100)+'%"></i></div><div class="step">PERGUNTA '+(i+1)+' DE '+PERG.length+' · '+AREAS[q.a].toUpperCase()+'</div><div class="qq">'+esc(q.q)+'</div><button class="opt" data-v="1">Sim</button><button class="opt" data-v="0">Não</button><button class="opt" data-v="0">Não sei</button>'+(i?'<button class="lk" id="bk" type="button">‹ Voltar</button>':'');
+ qb.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){A[i]=+b.dataset.v;quick(i+1)}});
  var bk=document.getElementById('bk');if(bk)bk.onclick=function(){quick(i-1)}}
-function res(){var s=A.reduce(function(a,b){return a+b},0),max=AQ.length*2,band=s>=9?'Boa base':s>=5?'Base com furos':'Muito a ganhar';
- var gaps=AQ.map(function(q,i){return{i:i,s:A[i]}}).filter(function(x){return x.s<2}).sort(function(a,b){return a.s-b.s}).slice(0,3);
- track('auditoria_rapida',{faixa:band});
- var qb=document.getElementById('qb');
- qb.innerHTML='<div class="step" style="margin-top:14px">SEU RESULTADO</div><div class="bd">'+band+'</div><p class="d" style="margin-top:10px">'+(gaps.length?'Pelas suas respostas, estes são os pontos que mais fazem você perder clientes:':'Você já cobre o básico. Dá para ir além com automação e acompanhamento.')+'</p>'+gaps.map(function(g,n){return'<div class="pt"><i>'+(n+1)+'</i><span>'+AQ[g.i][2]+'</span></div>'}).join('')+'<div class="nota">Isto é uma estimativa pelas suas respostas. A auditoria completa olha o seu Google, site e Instagram de verdade.</div><button class="cta" id="r1">Quero a auditoria completa</button><button class="lk" id="r2" type="button">Falar com a gente</button>';
- document.getElementById('r1').onclick=function(){aud('form')};document.getElementById('r2').onclick=function(){openChat()}}
-/* chat (prévia com respostas fixas) */
-var ms=document.getElementById('ms'),chips=document.getElementById('chips'),started=false;
-function add(t,c,html){var d=document.createElement('div');d.className='m '+c;if(html)d.innerHTML=t;else d.textContent=t;ms.appendChild(d);ms.scrollTop=ms.scrollHeight;return d}
-function bot(t,html){add(t,'b2',html)}
-function setChips(a){chips.innerHTML='';a.forEach(function(x){var b=document.createElement('button');b.type='button';b.textContent=x[0];b.onclick=function(){say(x[0])};chips.appendChild(b)})}
-var ALL=[['Quero uma auditoria grátis'],['Como funciona?'],['Quanto custa?'],['Falar com uma pessoa']];
-function say(t){add(t,'u');chips.innerHTML='';setTimeout(function(){reply(t)},450)}
-function reply(t){var x=t.toLowerCase();
- if(/audit/.test(x)){bot('Ótimo! Em 2 minutos você responde 6 perguntas e vê onde está perdendo clientes. Ou a gente faz a completa e te manda em PDF.<a href="#" data-go="aud">Fazer a auditoria</a>',1)}
- else if(/custa|pre[cç]o|valor/.test(x)){bot('Depende do que faz sentido para o seu negócio. A auditoria grátis mostra isso, e o valor a gente passa na conversa, sem compromisso. Quer falar com o Julio?');}
- else if(/funciona|como/.test(x)){bot('Colocamos o seu negócio para atender, agendar e vender sozinho, 24 horas: IA no WhatsApp e no Instagram, página com a sua marca e agenda online. Todo mês tem uma reunião de estratégia.')}
- else if(/pessoa|julio|humano|atendente|whats/.test(x)){bot('Claro! Toque abaixo e o Julio continua com você no WhatsApp.<a target="_blank" rel="noopener" href="'+wa('Olá! Vim pelo Pocket site e quero conversar.')+'">Chamar no WhatsApp</a>',1)}
- else{bot('Entendi! Eu sou um assistente virtual e ainda estou aprendendo. Para esse assunto, o melhor é falar direto com o Julio.<a target="_blank" rel="noopener" href="'+wa('Olá! Vim pelo Pocket site. '+t)+'">Chamar no WhatsApp</a>',1)}
- setChips(ALL)}
+function dados(tipo){var qb=document.getElementById('qb'),teste=tipo==='teste',d=D;
+ qb.innerHTML=(teste?'<div class="step" style="margin-top:14px">ÚLTIMO PASSO</div><div class="qq">Para onde mandamos o seu resultado?</div><p class="d">Você vê a nota na hora, e a gente te manda as dicas no WhatsApp.</p>':'<p class="d" style="margin-top:12px">Com esses dados a gente analisa tudo e te chama no WhatsApp com o relatório.</p>')+
+ '<div class="fld"><label for="f1">Seu nome</label><input id="f1" autocomplete="name" value="'+esc(d.nome)+'"></div><div class="fld"><label for="f4">WhatsApp</label><input id="f4" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 99999-9999" value="'+esc(d.whatsapp)+'"></div><div class="fld"><label for="f2">Nome do negócio</label><input id="f2" autocomplete="organization" value="'+esc(d.negocio)+'"></div><div class="fld"><label for="f3">'+(teste?'@ do Instagram (opcional)':'Instagram ou site')+'</label><input id="f3" autocapitalize="none" placeholder="@seunegocio" value="'+esc(d.instagram)+'"></div>'+
+ '<input class="hp" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true"><label class="ck"><input type="checkbox" id="ok"><span>Autorizo a abertodigital a falar comigo pelo WhatsApp sobre a auditoria.</span></label><div class="er" id="er" hidden></div><div style="height:16px"></div><button class="cta" id="fs">'+(teste?'Ver meu resultado':'Pedir minha auditoria')+'</button><div class="lk" style="font-weight:400">Sem compromisso. <a href="/privacidade/" style="color:inherit">Privacidade</a></div>';
+ document.getElementById('fs').onclick=function(){var v=function(i){return document.getElementById(i).value.trim()};
+  var x={nome:v('f1'),whatsapp:v('f4'),negocio:v('f2'),instagram:v('f3')},er=!x.nome?'Escreva o seu nome.':x.whatsapp.replace(/\D/g,'').length<10?'Confira o WhatsApp, com DDD.':!x.negocio?'Escreva o nome do negócio.':!document.getElementById('ok').checked?'Marque a autorização para a gente te mandar o resultado.':'';
+  var e=document.getElementById('er');if(er){e.hidden=false;e.textContent=er;return}
+  D=x;var corpo=Object.assign({chave:CHAVE,origem:'auditoria',fonte:fonte(),modo:teste?'autoavaliacao':'feita_por_nos',consentimento:true,site_url:v('hp')},x);
+  if(teste){RES=calcula();corpo.nota=RES.nota;corpo.areas=Object.keys(AREAS).map(function(a){return AREAS[a]+' '+RES.areas[a]}).join(', ');corpo.fracos=RES.fracos.map(function(p){return p.d}).join('; ')}
+  var b=document.getElementById('fs');b.disabled=true;b.textContent='Enviando…';
+  req('POST','/api/site/lead',corpo).then(function(){track(teste?'auditoria_rapida':'auditoria_form',teste?{nota:RES.nota}:{});teste?resultado():obrigado()}).catch(function(err){b.disabled=false;b.textContent=teste?'Ver meu resultado':'Pedir minha auditoria';e.hidden=false;e.textContent=(err.status&&err.message)||'Não deu para enviar. Tente de novo.'})}}
+function calcula(){var por={};Object.keys(AREAS).forEach(function(a){var ps=PERG.map(function(p,i){return p.a===a?A[i]:null}).filter(function(x){return x!==null});por[a]=Math.round(ps.reduce(function(x,y){return x+y},0)/ps.length*100)});
+ return{nota:Math.round(A.reduce(function(x,y){return x+y},0)/PERG.length*100),areas:por,fracos:PERG.filter(function(p,i){return !A[i]})}}
+function resultado(){var R=RES,n=R.nota,qb=document.getElementById('qb'),fr=n>=75?'Boa base. Dá para ir além com automação e acompanhamento.':n>=50?'Base com furos: você está perdendo clientes em alguns pontos.':'Há muito a ganhar: seu negócio está perdendo clientes em vários pontos.';
+ qb.innerHTML='<div class="step" style="margin-top:14px">SEU RESULTADO</div><div class="sc2"><div class="ring" style="background:conic-gradient('+COR(n)+' 0 '+n+'%,rgba(255,255,255,.12) 0)"><span>'+n+'<small>de 100</small></span></div><div style="font-size:13.5px;color:var(--sub);line-height:1.45">'+fr+'</div></div>'+Object.keys(AREAS).map(function(a){var v=R.areas[a];return'<div class="ar"><b>'+AREAS[a]+'</b><span class="t"><i style="width:'+v+'%;background:'+COR(v)+'"></i></span><em>'+v+'</em></div>'}).join('')+
+ (R.fracos.length?'<div class="step" style="margin-top:18px">O QUE FAZER PRIMEIRO</div>'+R.fracos.slice(0,3).map(function(p,i){return'<div class="pt"><i>'+(i+1)+'</i><span><b>'+esc(p.d)+'.</b> '+esc(p.t)+'</span></div>'}).join(''):'')+
+ '<div class="nota">Estimativa pelas suas respostas. A auditoria completa olha o seu Google, site e Instagram de verdade.</div><button class="cta" id="r1">Quero a auditoria completa</button><button class="lk" id="r2" type="button">Falar com a gente</button>';
+ document.getElementById('r1').onclick=function(){var b=this;b.disabled=true;b.textContent='Enviando…';req('POST','/api/site/lead',Object.assign({chave:CHAVE,origem:'auditoria',fonte:fonte(),modo:'feita_por_nos',consentimento:true,nota:R.nota},D)).then(obrigado).catch(function(){b.disabled=false;b.textContent='Quero a auditoria completa'})};
+ document.getElementById('r2').onclick=function(){openChat()}}
+function obrigado(){track('auditoria_obrigado');sh.innerHTML='<div class="gr"></div><div class="tt">Pedido recebido!</div><p class="d" style="margin-top:10px">A gente analisa o seu negócio e te chama no WhatsApp com o relatório, em até 1 dia útil. Sem compromisso.</p><div style="height:18px"></div><button class="cta" id="ob">Voltar</button>';document.getElementById('ob').onclick=close}
+/* chat: conversa cai no AbertoCore (IA responde, equipe assume) */
+var ms=document.getElementById('ms'),chips=document.getElementById('chips'),ini=document.getElementById('ini'),ci=document.getElementById('ci'),LS='pocket-chat',cs={},msgs=[],timer=0,sending=false,cerr='';
+try{cs=JSON.parse(localStorage.getItem(LS)||'{}')||{}}catch(e){}
+function gu(){try{localStorage.setItem(LS,JSON.stringify(cs))}catch(e){}}
+function desenha(){var h='<div class="m b2">Oi! Eu sou o assistente virtual da abertodigital. Posso te explicar como funciona e chamar a equipe quando você quiser fechar.</div>';
+ msgs.forEach(function(m){h+='<div class="m '+(m.de==='cli'?'u':'b2')+(m.pend?' pend':'')+'">'+esc(m.txt)+'</div>'});
+ if(sending)h+='<div class="m b2 dig"><i></i><i></i><i></i></div>';if(cerr)h+='<div class="er" style="text-align:center">'+esc(cerr)+'</div>';
+ h+='<div class="av2">Conversa com assistente virtual (IA) · a equipe pode entrar na conversa</div>';ms.innerHTML=h;ms.scrollTop=ms.scrollHeight;
+ ini.classList.toggle('on',!cs.sessao);chips.style.display=(cs.sessao||msgs.length)?'none':'flex'}
+function setChips(){chips.innerHTML='';['Quero uma auditoria grátis','Como funciona?','Quanto custa?'].forEach(function(t){var b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=function(){send(t)};chips.appendChild(b)})}
+function busca(){if(!cs.sessao||sending)return;req('GET','/api/site/chat?chave='+CHAVE+'&sessao='+encodeURIComponent(cs.sessao)).then(function(j){if(!sending){msgs=j.msgs||[];desenha()}}).catch(function(e){if(e.status===404){cs={};gu();msgs=[];desenha()}})}
+function send(t){t=(t||'').trim();if(!t||sending)return;var p;
+ if(!cs.sessao){cs.nome=document.getElementById('cn').value.trim();cs.zap=document.getElementById('cz').value.trim();gu();p=req('POST','/api/site/chat/iniciar',{chave:CHAVE,nome:cs.nome,whatsapp:cs.zap,txt:t}).then(function(j){cs.sessao=j.sessao;gu();return j})}
+ else p=req('POST','/api/site/chat/enviar',{chave:CHAVE,sessao:cs.sessao,txt:t});
+ msgs.push({de:'cli',txt:t,pend:true});cerr='';sending=true;ci.value='';desenha();track('chat_msg');
+ p.then(function(j){sending=false;msgs=j.msgs||msgs;desenha();setTimeout(busca,2500)}).catch(function(err){sending=false;msgs=msgs.filter(function(m){return!m.pend});ci.value=t;cerr=err.status&&err.message?err.message:'Não deu para enviar. Tente de novo ou chame no WhatsApp.';desenha()})}
 function openChat(n){last=last||document.activeElement;sh.classList.remove('on');sc.classList.remove('on');chat.classList.add('on');document.body.classList.add('lock');track('chat');
- if(!started){started=true;bot('Oi! Eu sou o assistente virtual da abertodigital. Posso te explicar como funciona e chamar o Julio quando você quiser fechar.');bot('Qual é o seu tipo de negócio?');add('Conversa com assistente virtual (IA) · sem compromisso','av2');setChips(ALL)}
- if(n){say('Quero saber mais sobre '+n)}}
-document.getElementById('cf').onsubmit=function(e){e.preventDefault();var i=document.getElementById('ci'),v=i.value.trim();if(!v)return;i.value='';say(v)};
-document.addEventListener('click',function(e){var a=e.target.closest('.m a[data-go]');if(a){e.preventDefault();chat.classList.remove('on');aud('quick')}});
+ document.getElementById('cn').value=cs.nome||'';document.getElementById('cz').value=cs.zap||'';setChips();desenha();busca();clearInterval(timer);timer=setInterval(function(){if(!document.hidden&&chat.classList.contains('on'))busca()},4000);
+ if(n&&!cs.sessao)ci.value='Quero saber mais sobre '+n}
+document.getElementById('cf').onsubmit=function(e){e.preventDefault();send(ci.value)};
 </script>
 </body>
 </html>
