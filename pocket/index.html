@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>abertodigital · Pocket site</title>
+<meta name="description" content="Fale com a abertodigital, peça sua auditoria grátis e conheça os segmentos que atendemos.">
+<meta name="theme-color" content="#1d3050">
+<link rel="icon" href="/icone-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+:root{--navy:#1d3050;--ink:#101A2C;--am:#ffae1f;--ceu:#2f6fed;--mut:#8fa2c4;--sub:#b9c6dd}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{font-family:Inter,system-ui,-apple-system,sans-serif;color:#fff;background:var(--navy);min-height:100dvh;position:relative;overflow-x:hidden}
+body.lock{overflow:hidden}
+.glow{position:absolute;top:-120px;left:50%;width:520px;height:360px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(47,111,237,.45),transparent);pointer-events:none}
+.w{position:relative;max-width:460px;margin:0 auto;padding:34px 22px 90px;text-align:center}
+.av{width:92px;height:92px;border-radius:24px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+h1{font-size:22px;font-weight:700;margin-top:14px;letter-spacing:-.3px}
+.s{font-size:13.5px;color:var(--sub);margin-top:6px;line-height:1.4}.loc{font-size:12px;color:var(--mut);margin-top:6px}
+.l{margin-top:18px;display:flex;flex-direction:column;gap:10px}
+button{font:inherit;color:inherit;cursor:pointer}
+.b{display:flex;align-items:center;gap:12px;width:100%;min-height:50px;border-radius:16px;padding:0 16px;font-size:15px;font-weight:600;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);text-align:left;transition:transform .12s}
+.b:active{transform:scale(.98)}
+.b>svg{width:34px;height:34px;padding:6px;border-radius:11px;background:rgba(255,255,255,.1);flex:none}
+svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.b>span{flex:1}.b i{font-style:normal;color:var(--mut);font-size:18px}
+.b.p{background:var(--am);color:var(--navy);border:0;min-height:56px;font-size:16px;font-weight:700;box-shadow:0 6px 18px rgba(255,174,31,.3)}.b.p>svg{background:rgba(29,48,80,.12)}.b.p i{color:var(--navy);opacity:.6}
+.b.q{background:var(--ceu);border:0}.b.q>svg{background:rgba(255,255,255,.18)}.b.q i{color:#fff;opacity:.7}
+.h{font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:var(--mut);margin-top:10px;text-align:left;font-weight:600}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.n{position:relative;overflow:hidden;border-radius:16px;padding:12px;text-align:left;font-size:13px;font-weight:700;line-height:1.25;display:flex;flex-direction:column;justify-content:space-between;min-height:112px;background-size:cover;background-position:center;border:1px solid rgba(255,255,255,.14)}
+.n::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,34,58,0) 25%,rgba(20,34,58,.85) 100%)}
+.n>*{position:relative;z-index:1}.n svg{color:var(--am);width:32px;height:32px;padding:6px;border-radius:10px;background:rgba(20,34,58,.55);backdrop-filter:blur(6px);stroke-width:1.9}
+.n span{text-shadow:0 1px 6px rgba(0,0,0,.5)}
+.f{margin-top:26px;font-size:11.5px;color:var(--mut)}.f a{color:var(--am);font-weight:600;text-decoration:none}
+/* painel */
+.sc{position:fixed;inset:0;background:rgba(10,18,34,.68);z-index:40;opacity:0;pointer-events:none;transition:opacity .25s}
+.sc.on{opacity:1;pointer-events:auto}
+.sh{position:fixed;left:50%;bottom:0;width:100%;max-width:460px;max-height:92dvh;overflow:auto;transform:translate(-50%,105%);transition:transform .3s cubic-bezier(.2,.8,.2,1);z-index:41;background:#243a5e;border-radius:26px 26px 0 0;padding:10px 22px calc(24px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(0,0,0,.4)}
+.sh.on{transform:translate(-50%,0)}
+.sh.t{background:linear-gradient(180deg,#2E2A28 0%,#1C1A1A 70%);border-top:1px solid rgba(243,196,106,.18)}
+.gr{width:42px;height:4px;border-radius:2px;background:rgba(255,255,255,.3);margin:0 auto 14px}
+.ph{height:120px;border-radius:16px;background-size:cover;background-position:center 30%}
+.tt{font-size:19px;font-weight:700;letter-spacing:-.2px;margin-top:4px}.ph+.tt{margin-top:14px}
+.d{font-size:13.5px;color:var(--sub);margin-top:6px;line-height:1.4}
+ul.v{list-style:none;padding:0;margin:14px 0 18px;display:flex;flex-direction:column;gap:9px;font-size:13.5px}
+ul.v li{padding-left:24px;position:relative;line-height:1.35}
+ul.v li::before{content:'';position:absolute;left:2px;top:3px;width:12px;height:7px;border-left:2px solid var(--am);border-bottom:2px solid var(--am);transform:rotate(-45deg)}
+.cta{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;border-radius:16px;background:var(--am);color:var(--navy);font-weight:700;font-size:16px;border:0;text-decoration:none;box-shadow:0 6px 18px rgba(255,174,31,.3)}
+.cta svg{width:22px;height:22px}
+.lk{display:block;text-align:center;font-size:13px;color:var(--sub);margin-top:14px;font-weight:600;text-decoration:none;background:none;border:0;width:100%}
+.seg{display:flex;gap:8px;margin:14px 0 4px}.seg button{flex:1;text-align:left;border-radius:14px;padding:11px 12px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);font-size:12.5px;line-height:1.3;color:var(--sub)}
+.seg b{display:block;color:#fff;font-size:14px;margin-bottom:3px}.seg .on{border:1.5px solid var(--am);background:rgba(255,174,31,.12)}
+.fld{margin-top:10px}.fld label{display:block;font-size:11.5px;color:var(--mut);margin-bottom:5px;font-weight:600}
+.fld input{width:100%;height:46px;border-radius:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);padding:0 14px;font:inherit;font-size:16px;color:#fff;outline:0}.fld input:focus{border-color:var(--am)}
+.prog{height:5px;border-radius:3px;background:rgba(255,255,255,.12);margin:14px 0 6px;overflow:hidden}.prog i{display:block;height:100%;background:var(--am);border-radius:3px;transition:width .3s}
+.step{font-size:11.5px;color:var(--mut);font-weight:600;letter-spacing:.6px}.qq{font-size:18px;font-weight:700;margin:10px 0 4px;line-height:1.3;letter-spacing:-.2px}
+.opt{display:flex;align-items:center;width:100%;min-height:52px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);padding:10px 16px;font-size:14.5px;font-weight:600;margin-top:10px;text-align:left}.opt:active{border-color:var(--am);background:rgba(255,174,31,.14)}
+.bd{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:5px 12px;background:rgba(255,174,31,.18);color:var(--am);margin-top:6px}
+.pt{display:flex;gap:10px;font-size:13.5px;line-height:1.4;margin-top:12px}.pt i{flex:none;width:20px;height:20px;border-radius:50%;background:rgba(255,174,31,.2);color:var(--am);font-style:normal;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.nota{font-size:11.5px;color:var(--mut);line-height:1.4;margin:14px 0}
+.q{border-top:1px solid rgba(255,255,255,.1)}.q>button{display:flex;justify-content:space-between;align-items:center;width:100%;padding:14px 0;font-size:14.5px;font-weight:600;text-align:left;background:none;border:0}.q b{color:var(--am);font-size:20px;font-weight:400;margin-left:10px}
+.q p{display:none;font-size:13px;color:var(--sub);line-height:1.5;padding:0 0 14px}.q.on p{display:block}
+.row{display:flex;gap:14px;align-items:center}.foto{width:84px;height:84px;border-radius:22px;background-size:cover;background-position:center 20%;border:2px solid #F3C46A;flex:none}
+.nm{font-size:22px;font-weight:800;background:linear-gradient(180deg,#fff,#EDE3D2 60%,#C9BBA4);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:-.3px}
+.row small{display:block;color:#C9BBA4;font-size:12.5px;margin-top:3px}
+.sh.t p.tx{font-size:13.5px;color:#D9CFBF;line-height:1.55;margin-top:14px}.sh.t p.tx b{color:#F3C46A}
+.mk{display:flex;flex-direction:column;gap:9px;margin:16px 0 18px}.mk div{background:#3A3430;border-radius:12px;padding:10px 13px;font-size:12.5px;color:#D9CFBF;line-height:1.35}.mk b{color:#EDE3D2;display:block;font-size:13px}
+/* chat */
+.chat{position:fixed;inset:0;z-index:60;background:#16253f;display:none;flex-direction:column;max-width:460px;margin:0 auto}.chat.on{display:flex}
+.ch{display:flex;align-items:center;gap:12px;padding:calc(14px + env(safe-area-inset-top)) 18px 14px;background:var(--navy);border-bottom:1px solid rgba(255,255,255,.08)}
+.ch img{width:40px;height:40px;border-radius:11px}.ch b{font-size:15px;display:block}.ch small{font-size:11.5px;color:#7fe0a3;display:flex;align-items:center;gap:5px}.ch small::before{content:'';width:7px;height:7px;border-radius:50%;background:#35d07f}
+.ch button{margin-left:auto;background:none;border:0;font-size:26px;color:var(--mut);line-height:1}
+.ms{flex:1;overflow:auto;padding:18px;display:flex;flex-direction:column;gap:10px}
+.m{max-width:82%;padding:11px 14px;border-radius:16px;font-size:14px;line-height:1.45}.m.b2{background:#243a5e;border-bottom-left-radius:5px;align-self:flex-start}.m.u{background:var(--ceu);border-bottom-right-radius:5px;align-self:flex-end}
+.m a{display:block;margin-top:10px;text-align:center;background:var(--am);color:var(--navy);border-radius:99px;padding:10px 14px;text-decoration:none;font-weight:700}
+.av2{text-align:center;font-size:11px;color:#6f83a8}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 18px 12px}.chips button{border:1px solid rgba(255,174,31,.6);background:none;color:var(--am);border-radius:999px;padding:8px 13px;font-size:12.5px;font-weight:600}
+.inp{display:flex;gap:10px;padding:10px 14px calc(14px + env(safe-area-inset-bottom));background:var(--navy);border-top:1px solid rgba(255,255,255,.08)}
+.inp input{flex:1;min-width:0;height:44px;border-radius:22px;background:rgba(255,255,255,.08);border:0;padding:0 16px;font:inherit;font-size:16px;color:#fff;outline:0}
+.inp button{width:44px;height:44px;border-radius:50%;background:var(--am);border:0;display:flex;align-items:center;justify-content:center}.inp svg{width:20px;height:20px;stroke:var(--navy);stroke-width:2.2}
+@media(prefers-reduced-motion:reduce){.sh,.sc,.b{transition:none}}
+</style>
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-KT6WZ6W4');</script>
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KT6WZ6W4" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<div class="glow"></div>
+<main class="w">
+<img class="av" src="img/logo.png" width="92" height="92" alt="abertodigital">
+<h1>abertodigital</h1>
+<div class="s">Seu negócio atendendo, agendando e vendendo<br>sozinho, 24 horas.</div>
+<div class="loc">Arujá · SP</div>
+<div class="l">
+<button class="b p" data-open="chat"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01" stroke-width="2.4"/></svg><span>Falar com a gente</span><i>›</i></button>
+<button class="b q" data-open="aud"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4M9 15l2 2 4-4"/></svg><span>Pedir minha auditoria grátis</span><i>›</i></button>
+<button class="b" data-open="faq"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.4 2.3c-.6.3-.9.8-.9 1.4M12 16.5h.01" stroke-width="2"/></svg><span>Perguntas frequentes</span><i>›</i></button>
+<button class="b" data-open="sobre"><svg viewBox="0 0 24 24"><path d="M4 20V10l8-6 8 6v10"/><path d="M9.5 20v-5.5a2.5 2.5 0 0 1 5 0V20M3 20h18"/></svg><span>Sobre nós</span><i>›</i></button>
+<div class="h">Nichos que atendemos</div>
+<div class="g">
+<button class="n" data-nicho="alimentos" style="background-image:url(img/alimentos.jpg)"><svg viewBox="0 0 24 24"><path d="M6 3v7a2 2 0 0 0 2 2v9M10 3v7a2 2 0 0 1-2 2M8 3v5M17 21V3c-2 1.5-3 4-3 7 0 2 1 3 3 3"/></svg><span>Alimentos e bebidas</span></button>
+<button class="n" data-nicho="beleza" style="background-image:url(img/beleza.jpg)"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4zM18 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg><span>Beleza e bem-estar</span></button>
+<button class="n" data-nicho="manutencao" style="background-image:url(img/manutencao.jpg)"><svg viewBox="0 0 24 24"><path d="M14.5 6.5a4 4 0 0 0 5 5l-8.7 8.7a2.2 2.2 0 0 1-3.1-3.1z"/><path d="M14.5 6.5l1.9-1.9a4 4 0 0 1 3 .6l-2.4 2.4 1 1 2.4-2.4"/></svg><span>Manutenção e serviços</span></button>
+<button class="n" data-nicho="industrias" style="background-image:url(img/industrias.jpg)"><svg viewBox="0 0 24 24"><path d="M3 21V10l6 4V10l6 4V6h3v15zM3 21h18M8 18h.01M13 18h.01"/></svg><span>Indústrias e empresas</span></button>
+</div>
+</div>
+<div class="f">feito com carinho por <a href="/?utm_source=pocket&amp;utm_medium=rodape">abertodigital</a></div>
+</main>
+<div class="sc" id="sc"></div>
+<div class="sh" id="sh" role="dialog" aria-modal="true"></div>
+<div class="chat" id="chat" role="dialog" aria-modal="true" aria-label="Chat com assistente virtual">
+<div class="ch"><img src="img/logo.png" alt=""><div><b>abertodigital</b><small>Assistente virtual · online</small></div><button type="button" data-close aria-label="Fechar">×</button></div>
+<div class="ms" id="ms"></div><div class="chips" id="chips"></div>
+<form class="inp" id="cf"><input id="ci" placeholder="Escreva sua mensagem..." autocomplete="off" aria-label="Mensagem"><button type="submit" aria-label="Enviar"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
+</div>
+<script>
+var WA='5511991233627';
+function wa(t){return 'https://wa.me/'+WA+'?text='+encodeURIComponent(t)}
+function track(e,p){window.dataLayer=window.dataLayer||[];window.dataLayer.push(Object.assign({event:'pocket_'+e},p||{}))}
+var sh=document.getElementById('sh'),sc=document.getElementById('sc'),chat=document.getElementById('chat'),last=null;
+var WAI='<svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01" stroke-width="2.4"/></svg>';
+function open(h,t){last=document.activeElement;sh.className='sh'+(t?' t':'');sh.innerHTML='<div class="gr"></div>'+h;sh.scrollTop=0;sc.classList.add('on');requestAnimationFrame(function(){sh.classList.add('on')});document.body.classList.add('lock')}
+function close(){sh.classList.remove('on');sc.classList.remove('on');chat.classList.remove('on');document.body.classList.remove('lock');if(last&&last.focus)last.focus()}
+sc.onclick=close;document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+document.addEventListener('click',function(e){
+ var el=e.target.closest('[data-open],[data-nicho],[data-close],[data-go]');if(!el)return;
+ if(el.dataset.close!==undefined){close();return}
+ if(el.dataset.open){last=el;go(el.dataset.open);return}
+ if(el.dataset.nicho){last=el;nicho(el.dataset.nicho);return}
+ if(el.dataset.go){go(el.dataset.go)}
+});
+function go(k){track('open',{painel:k});if(k==='chat')return openChat();if(k==='aud')return aud('form');if(k==='faq')return faq();if(k==='sobre')return sobre()}
+var N={
+alimentos:{t:'Alimentos e bebidas',img:'alimentos',d:'Cardápio que vende e pedidos sem pagar comissão.',v:['Cardápio digital com vídeo e pedido na mesa','Pedidos direto com você, sem comissão de app','Fidelidade que faz o cliente voltar'],u:'/alimentos-bebidas/'},
+beleza:{t:'Beleza e bem-estar',img:'beleza',d:'Sua agenda cheia sem ficar presa ao WhatsApp o dia todo.',v:['Agendamento automático, 24 horas','Lembretes que reduzem faltas e trazem a cliente de volta','Indicação com recompensa'],u:'/beleza-bem-estar/'},
+manutencao:{t:'Manutenção e serviços',img:'manutencao',d:'Mais pedidos de orçamento, menos tempo no telefone.',v:['Catálogo de serviços com agendamento online','Atendimento automático, 24 horas','Cliente atendido mesmo com você em campo'],u:'/manutencao-servicos/'},
+industrias:{t:'Indústrias e empresas',img:'industrias',d:'Mais contatos qualificados e processos sob controle.',v:['Captação de leads e CRM organizado','Anúncios inteligentes com gestão profissional','Pré-atendimento que alivia a equipe'],u:'/industrias-empresas/'}};
+function nicho(k){var n=N[k];track('nicho',{nicho:k});open('<div class="ph" style="background-image:url(img/'+n.img+'.jpg)"></div><div class="tt">'+n.t+'</div><p class="d">'+n.d+'</p><ul class="v">'+n.v.map(function(x){return'<li>'+x+'</li>'}).join('')+'</ul><button class="cta" data-nchat="'+k+'">'+WAI+'Falar com a gente sobre isso</button><a class="lk" href="'+n.u+'">Ver página completa do segmento →</a>');
+ sh.querySelector('[data-nchat]').onclick=function(){openChat(n.t)}}
+function faq(){var Q=[['Preciso ter site para começar?','Não. A gente cria uma página simples, com botão de WhatsApp e atendimento automático, e você só aprova.'],['Quanto tempo leva para ficar pronto?','Combinamos o prazo antes de começar. Páginas simples costumam ser rápidas.'],['Como funciona a IA no atendimento?','Um assistente virtual responde na hora, tira dúvidas, mostra seus serviços e agenda. Quando o cliente quer fechar, chama você.'],['Quanto custa?','Depende do que faz sentido para o seu negócio. A auditoria grátis mostra isso, e o preço a gente passa na conversa.'],['Posso cancelar quando quiser?','Conversamos as condições antes de começar, sem letra miúda.'],['Como funciona a auditoria grátis?','Olhamos seu Google, site e WhatsApp e mandamos um PDF de 1 página com o que está fazendo você perder clientes. Sem compromisso.']];
+ open('<div class="tt">Perguntas frequentes</div><div style="height:8px"></div>'+Q.map(function(q,i){return'<div class="q'+(i?'':' on')+'"><button type="button" aria-expanded="'+(i?'false':'true')+'"><span>'+q[0]+'</span><b>'+(i?'+':'–')+'</b></button><p>'+q[1]+'</p></div>'}).join('')+'<div style="height:12px"></div><button class="cta" id="fc">'+WAI+'Não achou? Fale com a gente</button>');
+ sh.querySelectorAll('.q>button').forEach(function(b){b.onclick=function(){var q=b.parentNode,on=!q.classList.contains('on');q.classList.toggle('on',on);b.setAttribute('aria-expanded',on);b.lastChild.textContent=on?'–':'+'}});
+ document.getElementById('fc').onclick=function(){openChat()}}
+function sobre(){open('<div class="row"><div class="foto" style="background-image:url(img/julio.jpg)"></div><div><div class="nm">Julio Romanelli</div><small>Fundador da abertodigital<br>Arujá, SP</small></div></div><p class="tx">A abertodigital coloca o seu negócio para <b>atender, agendar e vender sozinho, 24 horas</b>, com IA no WhatsApp e no Instagram, site e agenda online.</p><p class="tx">Quem está por trás: fiz carreira em vendas até <b>gerenciar o maior evento de negócios da América Latina</b>. Depois abri meu próprio <b>ateliê de tatuagem</b> e levei o negócio para os EUA, construindo clientela do zero. Hoje uso da minha experiência para te ajudar a crescer.</p><div class="mk"><div><b>Parceiro, não só software</b>Todo mês, 1 reunião de consultoria e estratégia.</div><div><b>Plano, metas e números</b>Com o método de grande empresa.</div></div><button class="cta" id="sc2">'+WAI+'Falar com a gente</button>',1);
+ document.getElementById('sc2').onclick=function(){openChat()}}
+/* auditoria */
+var AQ=[['Seu negócio tem perfil no Google (aparece no Maps)?',['Sim, completo, com fotos e avaliações','Tenho, mas está incompleto','Não tenho ou não sei'],'Perfil do Google incompleto ou inexistente: é por onde o cliente te procura.'],
+['Quando alguém procura o seu serviço no Google, o seu negócio aparece?',['Sim, aparece bem','Aparece, mas é difícil achar','Não aparece ou não sei'],'Seu negócio é difícil de achar quando o cliente procura.'],
+['Você tem site ou página com botão de WhatsApp?',['Sim, funciona bem no celular','Tenho, mas é fraco ou antigo','Só tenho Instagram'],'Sem página própria, todo o seu cliente depende só do Instagram.'],
+['Quem responde o cliente fora do horário comercial?',['Um atendimento automático','Eu, quando dá','Ninguém, ele espera'],'Cliente que manda mensagem fora do horário fica sem resposta e vai para o concorrente.'],
+['O cliente consegue agendar ou pedir sozinho, a qualquer hora?',['Sim, tudo online','Só por conversa, com troca de mensagens','Não'],'Agendar por conversa gasta seu tempo e perde quem não quer esperar.'],
+['Depois do atendimento, você lembra o cliente e pede avaliação?',['Sim, de forma automática','Às vezes, manualmente','Não faço'],'Sem lembrete e pedido de avaliação, o cliente não volta nem te indica.']];
+var A=[];
+function aud(mode){
+ var seg='<div class="seg"><button type="button" data-m="form" class="'+(mode==='form'?'on':'')+'"><b>Receber a minha</b>A gente faz e te manda o PDF</button><button type="button" data-m="quick" class="'+(mode==='form'?'':'on')+'"><b>Fazer agora</b>6 perguntas, 2 minutos</button></div>';
+ var body='';if(mode==='form')body='<div class="fld"><label for="f1">Seu nome</label><input id="f1" autocomplete="name"></div><div class="fld"><label for="f2">Nome do negócio</label><input id="f2"></div><div class="fld"><label for="f3">Instagram ou site</label><input id="f3" autocapitalize="none"></div><div class="fld"><label for="f4">WhatsApp</label><input id="f4" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 9____-____"></div><div style="height:16px"></div><button class="cta" id="fs">Pedir minha auditoria</button><div class="lk" style="font-weight:400">Sem compromisso. Abre o WhatsApp com o seu pedido pronto.</div>';
+ else{A=[];body='<div id="qb"></div>'}
+ open('<div class="tt">Auditoria grátis</div>'+seg+body);
+ sh.querySelectorAll('[data-m]').forEach(function(b){b.onclick=function(){aud(b.dataset.m)}});
+ if(mode==='form')document.getElementById('fs').onclick=function(){var v=function(i){return document.getElementById(i).value.trim()};if(!v('f2')||!v('f4')){(v('f2')?document.getElementById('f4'):document.getElementById('f2')).focus();return}track('auditoria_form');window.open(wa('Olá! Vim pelo Pocket site e quero a auditoria grátis.\nNome: '+v('f1')+'\nNegócio: '+v('f2')+'\nInstagram/site: '+v('f3')+'\nWhatsApp: '+v('f4')),'_blank')};
+ else quick(0)}
+function quick(i){var qb=document.getElementById('qb');if(i>=AQ.length)return res();var q=AQ[i];
+ qb.innerHTML='<div class="prog"><i style="width:'+(i/AQ.length*100)+'%"></i></div><div class="step">PERGUNTA '+(i+1)+' DE '+AQ.length+'</div><div class="qq">'+q[0]+'</div>'+q[1].map(function(o,k){return'<button class="opt" data-k="'+k+'">'+o+'</button>'}).join('')+(i?'<button class="lk" id="bk" type="button">‹ Voltar</button>':'');
+ qb.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){A[i]=2-(+b.dataset.k);quick(i+1)}});
+ var bk=document.getElementById('bk');if(bk)bk.onclick=function(){quick(i-1)}}
+function res(){var s=A.reduce(function(a,b){return a+b},0),max=AQ.length*2,band=s>=9?'Boa base':s>=5?'Base com furos':'Muito a ganhar';
+ var gaps=AQ.map(function(q,i){return{i:i,s:A[i]}}).filter(function(x){return x.s<2}).sort(function(a,b){return a.s-b.s}).slice(0,3);
+ track('auditoria_rapida',{faixa:band});
+ var qb=document.getElementById('qb');
+ qb.innerHTML='<div class="step" style="margin-top:14px">SEU RESULTADO</div><div class="bd">'+band+'</div><p class="d" style="margin-top:10px">'+(gaps.length?'Pelas suas respostas, estes são os pontos que mais fazem você perder clientes:':'Você já cobre o básico. Dá para ir além com automação e acompanhamento.')+'</p>'+gaps.map(function(g,n){return'<div class="pt"><i>'+(n+1)+'</i><span>'+AQ[g.i][2]+'</span></div>'}).join('')+'<div class="nota">Isto é uma estimativa pelas suas respostas. A auditoria completa olha o seu Google, site e Instagram de verdade.</div><button class="cta" id="r1">Quero a auditoria completa</button><button class="lk" id="r2" type="button">Falar com a gente</button>';
+ document.getElementById('r1').onclick=function(){aud('form')};document.getElementById('r2').onclick=function(){openChat()}}
+/* chat (prévia com respostas fixas) */
+var ms=document.getElementById('ms'),chips=document.getElementById('chips'),started=false;
+function add(t,c,html){var d=document.createElement('div');d.className='m '+c;if(html)d.innerHTML=t;else d.textContent=t;ms.appendChild(d);ms.scrollTop=ms.scrollHeight;return d}
+function bot(t,html){add(t,'b2',html)}
+function setChips(a){chips.innerHTML='';a.forEach(function(x){var b=document.createElement('button');b.type='button';b.textContent=x[0];b.onclick=function(){say(x[0])};chips.appendChild(b)})}
+var ALL=[['Quero uma auditoria grátis'],['Como funciona?'],['Quanto custa?'],['Falar com uma pessoa']];
+function say(t){add(t,'u');chips.innerHTML='';setTimeout(function(){reply(t)},450)}
+function reply(t){var x=t.toLowerCase();
+ if(/audit/.test(x)){bot('Ótimo! Em 2 minutos você responde 6 perguntas e vê onde está perdendo clientes. Ou a gente faz a completa e te manda em PDF.<a href="#" data-go="aud">Fazer a auditoria</a>',1)}
+ else if(/custa|pre[cç]o|valor/.test(x)){bot('Depende do que faz sentido para o seu negócio. A auditoria grátis mostra isso, e o valor a gente passa na conversa, sem compromisso. Quer falar com o Julio?');}
+ else if(/funciona|como/.test(x)){bot('Colocamos o seu negócio para atender, agendar e vender sozinho, 24 horas: IA no WhatsApp e no Instagram, página com a sua marca e agenda online. Todo mês tem uma reunião de estratégia.')}
+ else if(/pessoa|julio|humano|atendente|whats/.test(x)){bot('Claro! Toque abaixo e o Julio continua com você no WhatsApp.<a target="_blank" rel="noopener" href="'+wa('Olá! Vim pelo Pocket site e quero conversar.')+'">Chamar no WhatsApp</a>',1)}
+ else{bot('Entendi! Eu sou um assistente virtual e ainda estou aprendendo. Para esse assunto, o melhor é falar direto com o Julio.<a target="_blank" rel="noopener" href="'+wa('Olá! Vim pelo Pocket site. '+t)+'">Chamar no WhatsApp</a>',1)}
+ setChips(ALL)}
+function openChat(n){last=last||document.activeElement;sh.classList.remove('on');sc.classList.remove('on');chat.classList.add('on');document.body.classList.add('lock');track('chat');
+ if(!started){started=true;bot('Oi! Eu sou o assistente virtual da abertodigital. Posso te explicar como funciona e chamar o Julio quando você quiser fechar.');bot('Qual é o seu tipo de negócio?');add('Conversa com assistente virtual (IA) · sem compromisso','av2');setChips(ALL)}
+ if(n){say('Quero saber mais sobre '+n)}}
+document.getElementById('cf').onsubmit=function(e){e.preventDefault();var i=document.getElementById('ci'),v=i.value.trim();if(!v)return;i.value='';say(v)};
+document.addEventListener('click',function(e){var a=e.target.closest('.m a[data-go]');if(a){e.preventDefault();chat.classList.remove('on');aud('quick')}});
+</script>
+</body>
+</html>
